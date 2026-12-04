@@ -24,6 +24,7 @@ from propstore.families.claims import Claim, ClaimType, ClaimVariable, Exactness
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
 from propstore.repository import Repository
+from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 
 
 def _repo(tmp_path: Path, form: FormDefinition | None = None) -> Repository:
@@ -113,7 +114,9 @@ def test_incompatible_rival_quarantines_without_build_crash(
         commit = repo.families.claim.save(claim.claim_id, claim, message="Author rival")
     git = repo.require_git()
     provenance = Provenance(status=ProvenanceStatus.STATED, graph_name="urn:unit-test")
-    write_provenance_note(git.raw_repo, commit, provenance)
+    write_provenance_note(
+        git.raw_repo, commit, provenance, author=PROPSTORE_GIT_POLICY.author
+    )
     before_refs = git.raw_repo.refs.as_dict()
 
     built = build_repository(repo)

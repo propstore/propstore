@@ -22,6 +22,7 @@ from propstore.families.claims import Claim, ClaimType, ClaimVariable
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
 from propstore.repository import Repository
+from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 
 
 def _physics_repo(tmp_path: Path) -> Repository:
@@ -303,7 +304,9 @@ def test_validate_build_preserve_rival_claims_and_provenance(tmp_path: Path) -> 
         status=ProvenanceStatus.STATED, graph_name="urn:test:equations"
     )
     git = repo.require_git()
-    write_provenance_note(git.raw_repo, authored_commit, provenance)
+    write_provenance_note(
+        git.raw_repo, authored_commit, provenance, author=PROPSTORE_GIT_POLICY.author
+    )
     before_refs = git.raw_repo.refs.as_dict()
 
     validation = validate_repository(repo)
