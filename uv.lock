@@ -1899,7 +1899,7 @@ requires-dist = [
     { name = "litellm", marker = "extra == 'embeddings'", specifier = ">=1.0" },
     { name = "msgspec", specifier = ">=0.19.0" },
     { name = "pint", specifier = ">=0.25.3" },
-    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=017ae85c55ad13c496b824f6e10c995c51b0a9c3" },
+    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d" },
     { name = "provenance-semiring", git = "https://github.com/ctoth/provenance-semiring.git?rev=5c8c1c86d9ccc531e809ca47b196e6cf7ebc97bb" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "quire", git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" },
@@ -1933,7 +1933,7 @@ dev = [
 [[package]]
 name = "provenance-record"
 version = "0.1.0"
-source = { git = "https://github.com/propstore/provenance-record?rev=017ae85c55ad13c496b824f6e10c995c51b0a9c3#017ae85c55ad13c496b824f6e10c995c51b0a9c3" }
+source = { git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d#94aa3d48864bdf0461155ef809ea9555d6c4df7d" }
 dependencies = [
     { name = "dulwich" },
     { name = "msgspec" },
