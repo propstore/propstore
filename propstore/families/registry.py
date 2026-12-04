@@ -24,6 +24,7 @@ from quire.charters import FamilyCharter, registry_from_charters
 from quire.contracts import contract_version
 from quire.families import FamilyDefinition, FamilyRegistry
 from quire.references import ForeignKeySpec
+from same_as import SameAs
 
 from propstore.families.alignment import ConceptAlignmentArtifact
 from propstore.families.calibration import CalibrationCount
@@ -54,7 +55,6 @@ from propstore.families.rules import (
     RuleProposalRef,
     RuleSuperiority,
 )
-from propstore.families.sameas import SameAs
 
 # Re-exported here so the source subsystem can use ``propstore.families.registry``
 # as the one import site for source-branch refs and placement (matching the

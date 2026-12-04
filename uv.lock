@@ -1846,6 +1846,7 @@ dependencies = [
     { name = "quire" },
     { name = "rfc8785" },
     { name = "rich" },
+    { name = "same-as" },
     { name = "sqlalchemy" },
     { name = "sqlalchemy-fts5" },
     { name = "sympy" },
@@ -1905,6 +1906,7 @@ requires-dist = [
     { name = "quire", git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" },
     { name = "rfc8785", specifier = ">=0.1.4" },
     { name = "rich", specifier = ">=13.7" },
+    { name = "same-as", git = "https://github.com/propstore/same-as?rev=f355d244fa6dacf50ec387eb52c085766643d8a5" },
     { name = "sqlalchemy", specifier = ">=2.0" },
     { name = "sqlalchemy-fts5", git = "https://github.com/ctoth/sqlalchemy-fts5?rev=ac6d05968f2f3bcf61c20a09efa41de4a605560d" },
     { name = "sqlite-vec", marker = "extra == 'embeddings'", specifier = ">=0.1" },
@@ -2552,6 +2554,17 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ae/bf/024e01e1f6aec87768696725e648ed5b438941341eea8f8100beb681961f/ruff-0.17.0-py3-none-win32.whl", hash = "sha256:5e50aa5b84decd9fe5b0bb0e6f71c3b592f1767ed09faa4b7207d933961e35cd", size = 9904112, upload-time = "2026-10-09T19:47:19.75Z" },
     { url = "https://files.pythonhosted.org/packages/cc/77/1ee73df41dcc8d1cdb686ee4bc46ea29704ea175feb6b95c78420f631ab8/ruff-0.17.0-py3-none-win_amd64.whl", hash = "sha256:8ab76bcda86dfd28e13776cb5de3c7bcdcf1ae3d37ed761113d1a5a415dc134c", size = 10115585, upload-time = "2026-10-09T19:47:22.698Z" },
     { url = "https://files.pythonhosted.org/packages/fd/71/eb4f0ccc844aece56963e8578df9c95d4c00f580547d52329d4035d3af18/ruff-0.17.0-py3-none-win_arm64.whl", hash = "sha256:c154c73ff43f9854395e24cac507af13078962e53d2b511605058d22af1fdb88", size = 9872035, upload-time = "2026-10-09T19:47:26.306Z" },
+]
+
+[[package]]
+name = "same-as"
+version = "0.1.0"
+source = { git = "https://github.com/propstore/same-as?rev=f355d244fa6dacf50ec387eb52c085766643d8a5#f355d244fa6dacf50ec387eb52c085766643d8a5" }
+dependencies = [
+    { name = "doxa" },
+    { name = "msgspec" },
+    { name = "provenance-record" },
+    { name = "quire" },
 ]
 
 [[package]]

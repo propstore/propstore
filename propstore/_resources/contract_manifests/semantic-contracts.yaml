@@ -167,7 +167,7 @@ contracts:
     - contract_version: 2026.06.29
       key: rule_superiority
       name: rule_superiority
-    - contract_version: 2026.06.29
+    - contract_version: 2026.12.03
       key: same_as_assertion
       name: same_as_assertion
     - contract_version: 2026.07.12
@@ -857,12 +857,12 @@ contracts:
     key: rule_superiority
 - kind: family
   name: same_as_assertion
-  contract_version: 2026.06.29
+  contract_version: 2026.12.03
   body:
     accessor: same_as_assertion
     artifact_family: same_as_assertion
     artifact_family_contract:
-      doc_type: propstore.families.sameas.SameAsModel
+      doc_type: same_as.SameAsModel
       placement:
         branch:
           policy: owner
@@ -871,7 +871,7 @@ contracts:
         kind: flat-yaml
         namespace: same_as_assertion
         ref_field: self
-    artifact_family_contract_version: 2026.06.29
+    artifact_family_contract_version: 2026.12.03
     foreign_keys: []
     identity_field: sameas_id
     key: same_as_assertion

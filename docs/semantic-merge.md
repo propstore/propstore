@@ -26,7 +26,7 @@ The storage layer exposes these public merge modules:
 | `propstore/merge/merge_commit.py` | `create_merge_commit()` — two-parent storage merge built from the formal merge object |
 | `propstore/merge/merge_report.py` | storage-facing summary/report helper over merge frameworks |
 | `propstore/merge/structured_merge.py` | branch-local structured summaries via ASPIC projection, then exact merge candidates over those summaries |
-| `propstore/families/sameas/` | graded sameAs assertion documents for explicit identity evidence |
+| `same_as` package (`SameAs`) | graded sameAs assertion documents for explicit identity evidence |
 
 The CLI and application layers consume these owner modules rather than owning merge semantics themselves.
 
