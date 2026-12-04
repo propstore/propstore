@@ -12,6 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from provenance_record import ProvenanceStatus
 from quire.git_store import GitStore
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
@@ -24,7 +25,6 @@ from propstore.families.temporal import (
     TemporalRepository,
     stated_provenance,
 )
-from propstore.provenance import ProvenanceStatus
 
 
 def test_families_are_registered() -> None:

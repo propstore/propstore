@@ -19,10 +19,10 @@ from dataclasses import dataclass, field
 
 import msgspec
 from doxa import Opinion
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.core.id_types import AssertionId
 from propstore.opinion_provenance import OpinionWithProvenance
-from propstore.provenance import Provenance, ProvenanceStatus
 
 _DOGMATIC_TOL = 1e-9
 

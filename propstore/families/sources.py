@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Annotated
 
 import msgspec
+from provenance_record import ProvenanceStatus
 from quire.artifacts import BranchPlacement, FixedFilePlacement
 from quire.charter_class import CharterDoc, charter, charter_field
 from quire.refs import single_field_ref_type
@@ -37,7 +38,6 @@ from propstore.core.scalars import ScalarValue, validate_scalar_value
 from propstore.core.source_types import SourceKind
 from propstore.families.claims import ClaimType, Exactness
 from propstore.families.micropublications import MicropublicationEvidence
-from propstore.provenance import ProvenanceStatus
 from propstore.stances import StanceType
 
 # ---------------------------------------------------------------------------

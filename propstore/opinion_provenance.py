@@ -9,7 +9,7 @@ came from* — ``measured`` / ``calibrated`` / ``stated`` / ``defaulted`` /
 
 We carry that as a *pairing beside* the opinion, not by re-spelling the opinion
 type. :class:`OpinionWithProvenance` HOLDS-A :class:`doxa.Opinion` by composition
-and adds a :class:`~propstore.provenance.Provenance`. There is exactly one
+and adds a :class:`~provenance_record.Provenance`. There is exactly one
 canonical ``Opinion`` spelling — doxa's (CLAUDE.md substrate-boundary rule); this
 module never defines a second one.
 
@@ -23,8 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from doxa import Opinion
-
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 
 @dataclass(frozen=True)

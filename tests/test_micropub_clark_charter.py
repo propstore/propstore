@@ -36,7 +36,7 @@ class TestClarkMinimalForm:
             _bundle(source=None)
 
     def test_provenance_counts_as_attribution(self) -> None:
-        from propstore.provenance import Provenance, ProvenanceStatus
+        from provenance_record import Provenance, ProvenanceStatus
 
         provenance = Provenance(
             status=ProvenanceStatus.STATED,

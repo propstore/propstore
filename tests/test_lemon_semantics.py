@@ -15,6 +15,7 @@ import pytest
 from argumentation.core.dung import ArgumentationFramework
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 from propstore.core.lemon import (
     AllenRelation,
@@ -55,7 +56,6 @@ from propstore.core.lemon import (
     temporal_order,
     validate_slot_bindings,
 )
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
 
 _uri_text = st.text(
     alphabet=st.sampled_from(

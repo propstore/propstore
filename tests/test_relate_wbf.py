@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from doxa import Opinion
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.heuristic.calibrate import (
     CalibrationSource,
@@ -19,7 +20,6 @@ from propstore.heuristic.calibrate import (
     CorpusCalibrator,
     categorical_to_opinion,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
 
 
 def _category_prior_registry() -> CategoryPriorRegistry:

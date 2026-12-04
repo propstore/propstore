@@ -30,6 +30,7 @@ dependencies = [
     "uvicorn>=0.45.0",
     "formal-belief-set @ git+https://github.com/ctoth/belief-set@c31e5b8bd3d5005b68134fcaaf7b0fb4608d5ed8",
     "provenance-semiring @ git+https://github.com/ctoth/provenance-semiring.git@5c8c1c86d9ccc531e809ca47b196e6cf7ebc97bb",
+    "provenance-record @ git+https://github.com/propstore/provenance-record@94aa3d48864bdf0461155ef809ea9555d6c4df7d",
     "condition-ir @ git+https://github.com/ctoth/condition-ir.git@f24c42122e8a9ad39073db4801be78053d0ad55f",
     "causal-models @ git+https://github.com/ctoth/causal-models@21d6b1e341c42ae4db57309bab48f1994a9d734f",
     "calibration @ git+https://github.com/ctoth/calibration@aa8e0625d41108cec245eead06cfbba847cc0458",

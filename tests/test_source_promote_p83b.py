@@ -27,6 +27,8 @@ from pathlib import Path
 import pytest
 import yaml
 from condition_ir import KindType
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 
 from propstore.compiler.workflows import compile_repository_checked_bundle
 from propstore.core.scalars import ScalarValue
@@ -36,7 +38,6 @@ from propstore.families.concepts import Concept
 from propstore.families.contexts import Context
 from propstore.families.forms import FormDefinition
 from propstore.families.sources import SourceConceptFormParametersDocument
-from propstore.provenance import ProvenanceStatus, read_provenance_note
 from propstore.repository import Repository
 from propstore.source import (
     finalize_source_branch,

@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus
 from quire.documents import decode_yaml_mapping
 
 from propstore.core.base_rates import (
@@ -24,7 +25,6 @@ from propstore.core.base_rates import (
     construct_assertion_opinion,
 )
 from propstore.core.id_types import AssertionId
-from propstore.provenance import Provenance, ProvenanceStatus
 
 
 def _aid(name: str) -> AssertionId:

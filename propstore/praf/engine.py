@@ -7,7 +7,7 @@ mirror type). This module keeps only the propstore-owned deltas:
 
 * the *value/honesty* layer — argument- and relation-existence opinions derived
   from calibrated claim/stance fields, each a ``doxa.Opinion`` paired with typed
-  :class:`~propstore.provenance.Provenance` (an :class:`OpinionWithProvenance`,
+  :class:`~provenance_record.Provenance` (an :class:`OpinionWithProvenance`,
   never a re-spelled opinion). Missing calibration is an explicit
   :class:`NoCalibration`, never a fabricated number;
 * :func:`enforce_coh` — the COH rationality fixed point over argument
@@ -38,12 +38,12 @@ from argumentation.probabilistic.probabilistic import (
 )
 from doxa import Opinion
 from doxa.opinion import W
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.families.claims import Claim
 from propstore.families.relations import Stance
 from propstore.opinion_provenance import OpinionWithProvenance
 from propstore.probabilistic_relations import ProbabilisticRelation
-from propstore.provenance import Provenance, ProvenanceStatus
 
 _DOGMATIC_TOL = 1e-9
 _COH_MAX_ITERATIONS = 100

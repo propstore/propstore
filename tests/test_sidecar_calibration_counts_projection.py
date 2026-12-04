@@ -17,6 +17,7 @@ import sqlite3
 from pathlib import Path
 
 from doxa import Opinion
+from provenance_record import Provenance, ProvenanceStatus
 from quire.sqlalchemy_store import create_sqlalchemy_store, writable_session
 
 from propstore.derived_schema import build_world_sidecar_schema
@@ -29,7 +30,6 @@ from propstore.heuristic.calibrate import (
     CategoryPrior,
     categorical_to_opinion,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
 
 
 def _category_prior(category: str, value: float = 0.5) -> CategoryPrior:

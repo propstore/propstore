@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from provenance_record import ProvenanceStatus
 
 from propstore.core.scalars import ScalarValue
 from propstore.core.source_types import SourceKind, SourceOriginType
@@ -21,7 +22,6 @@ from propstore.importing.contract import (
     ImportManifest,
     ImportStanceRow,
 )
-from propstore.provenance import ProvenanceStatus
 from propstore.repository import Repository
 from propstore.source.common import (
     init_source_branch,

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import msgspec
 import pytest
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
 
@@ -26,7 +27,6 @@ from propstore.importing.repository_import import (
     commit_repository_import,
     plan_repository_import,
 )
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.repository import Repository
 from propstore.storage import ConceptRepository
 

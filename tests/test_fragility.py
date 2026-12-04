@@ -3,7 +3,7 @@
 Porting notes (Phase 7b-3 rewrite):
 
 * The semiring value objects (``ProvenanceNogood``/``ProvenancePolynomial``/…)
-  come from ``provenance_semiring`` directly; ``propstore.provenance`` keeps only
+  come from ``provenance_semiring`` directly; ``provenance_record`` keeps only
   the lemon ``Provenance``/``ProvenanceStatus``. ``ProvenanceNogood`` is now the
   two-argument ``(variables, witness)`` form.
 * ``Opinion`` is ``doxa.Opinion`` (no provenance field); ``imps_rev`` takes the
@@ -24,6 +24,7 @@ import gunray
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus
 from provenance_semiring import (
     NogoodWitness,
     ProvenanceNogood,
@@ -67,7 +68,6 @@ from propstore.grounding.bundle import (
 )
 from propstore.grounding.grounder import ground
 from propstore.grounding.predicates import PredicateRegistry
-from propstore.provenance import Provenance, ProvenanceStatus
 from propstore.world.types import (
     ATMSConceptFutureStatusEntry,
     ATMSConceptStabilityReport,

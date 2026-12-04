@@ -6,6 +6,8 @@ from pathlib import Path
 
 from click.testing import CliRunner, Result
 from condition_ir import KindType
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 
 from propstore.cli import cli
 from propstore.core.lemon import (
@@ -22,7 +24,6 @@ from propstore.importing.repository_import import (
     commit_repository_import,
     plan_repository_import,
 )
-from propstore.provenance import ProvenanceStatus, read_provenance_note
 from propstore.repository import Repository
 
 _SHARED_URI = "https://example.org/shared#inertia"

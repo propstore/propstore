@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import msgspec
+from provenance_record import ProvenanceStatus
 from quire.git_store import HeadMismatchError
 
 from propstore.core.source_types import SourceKind, SourceOriginType
@@ -33,7 +34,6 @@ from propstore.families.sources import (
     SourceStancesDocument,
     SourceTrustDocument,
 )
-from propstore.provenance import ProvenanceStatus
 from propstore.repository import Repository
 from propstore.uri import ni_uri_for_file
 from propstore.uri import source_tag_uri as _mint_source_tag_uri

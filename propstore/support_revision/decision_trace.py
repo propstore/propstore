@@ -9,7 +9,7 @@ contract record nothing. Reading it meant ``trace.get(...)`` and hoping.
 ``ranking_provenance`` did not belong in that bag at all — it is a sibling fact
 about *how the ranking was obtained*, present for every operator, and its
 ``status`` was the string ``"defaulted"``: a second spelling of
-:class:`~propstore.provenance.ProvenanceStatus.DEFAULTED`. CLAUDE.md requires
+:class:`~provenance_record.ProvenanceStatus.DEFAULTED`. CLAUDE.md requires
 every value that reaches the argumentation layer to carry typed provenance, so it
 carries the enum and lives on its own field.
 """
@@ -17,8 +17,8 @@ carries the enum and lives on its own field.
 from __future__ import annotations
 
 import msgspec
+from provenance_record import ProvenanceStatus
 
-from propstore.provenance import ProvenanceStatus
 from propstore.support_revision.integrity_constraints import IntegrityConstraintSpec
 
 

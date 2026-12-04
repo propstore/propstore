@@ -18,6 +18,7 @@ from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.heuristic.calibrate import (
     CalibrationSource,
@@ -25,7 +26,6 @@ from propstore.heuristic.calibrate import (
     CategoryPriorRegistry,
 )
 from propstore.heuristic.relatable import RelatableClaim
-from propstore.provenance import Provenance, ProvenanceStatus
 from propstore.stances import VALID_STANCE_TYPES
 
 # ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ import ast
 from pathlib import Path
 
 import pytest
+from provenance_record import ProvenanceStatus
 from quire.documents import DocumentSchemaError, decode_document_bytes
 
 from propstore.core.anytime import BudgetExhausted, EnumerationExceeded
@@ -60,7 +61,6 @@ from propstore.propagation import (
     evaluate_parameterization,
     rewrite_parameterization_symbols,
 )
-from propstore.provenance import ProvenanceStatus
 from propstore.reporting import JsonReportMixin, json_ready
 
 # --- id_types -------------------------------------------------------------

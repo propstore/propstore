@@ -14,6 +14,7 @@ import pytest
 from doxa import Opinion
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.core.base_rates import BaseRateUnresolved
 from propstore.heuristic.calibrate import (
@@ -24,7 +25,6 @@ from propstore.heuristic.calibrate import (
     categorical_to_opinion,
     expected_calibration_error,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
 
 
 def _category_prior(category: str, value: float = 0.5) -> CategoryPrior:

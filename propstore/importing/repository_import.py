@@ -10,7 +10,7 @@ quarantined exactly like any hand-authored source.
 
 The import is honest about provenance (CLAUDE.md): the source manifest's trust
 status and the import's git provenance note both carry the manifest's declared
-:class:`~propstore.provenance.ProvenanceStatus` — ``stated`` or ``defaulted`` —
+:class:`~provenance_record.ProvenanceStatus` — ``stated`` or ``defaulted`` —
 and the contract refuses to let an import launder a row into ``measured`` /
 ``calibrated``. No source is privileged ([[feedback_imports_are_opinions]]).
 """
@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import msgspec
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record.notes import write_provenance_note
 
 from propstore.families.registry import (
     PROPSTORE_FAMILY_REGISTRY,
@@ -29,12 +31,6 @@ from propstore.families.registry import (
 )
 from propstore.importing.contract import ImportManifest, ImportResult
 from propstore.importing.snapshot_passes import run_source_import_pipeline
-from propstore.provenance import (
-    Provenance,
-    ProvenanceStatus,
-    ProvenanceWitness,
-    write_provenance_note,
-)
 from propstore.repository import Repository, RepositoryNotFound
 from propstore.source.common import (
     current_source_branch_head,
@@ -51,6 +47,7 @@ from propstore.source.stages import (
     SourceImportAuthoredWrites,
     SourceImportNormalizedWrites,
 )
+from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 
 
 def import_manifest(repo: Repository, manifest: ImportManifest) -> ImportResult:
@@ -132,6 +129,7 @@ def _attach_import_provenance(
             ),
             operations=("import",),
         ),
+        author=PROPSTORE_GIT_POLICY.author,
     )
 
 
@@ -344,6 +342,7 @@ def commit_repository_import(
         git.raw_repo,
         commit_sha,
         _import_provenance(plan, commit_sha=commit_sha),
+        author=PROPSTORE_GIT_POLICY.author,
     )
 
     return RepositoryImportResult(

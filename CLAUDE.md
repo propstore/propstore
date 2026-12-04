@@ -71,7 +71,7 @@ the behavior.
 ## Substrate boundary discipline
 
 The formal substrates are their own packages (quire, condition-ir,
-provenance-semiring, doxa, belief-set, argumentation, assignment-selection,
+provenance-semiring, provenance-record, doxa, belief-set, argumentation, assignment-selection,
 gunray, bridgman, cel-parser, ast-equiv, eq-equiv, human-to-sympy, …). propstore
 composes them; it does not re-implement or wrap them. We own every package, so a
 package boundary is an `import`, not a membrane — there is no third-party

@@ -21,10 +21,10 @@ from __future__ import annotations
 from enum import StrEnum
 
 import msgspec
+from provenance_record import Provenance
 
 from propstore.core.lemon.proto_roles import ProtoRoleBundle
 from propstore.core.lemon.references import OntologyReference
-from propstore.provenance import Provenance
 
 
 class ParticipantSlot(msgspec.Struct, frozen=True, forbid_unknown_fields=True):

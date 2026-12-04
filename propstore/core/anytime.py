@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 
 
 @dataclass(frozen=True, slots=True)
