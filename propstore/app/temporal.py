@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from provenance_record import Provenance
 from quire.sqlalchemy_store import readonly_session
 
 from propstore.core.lemon.temporal import (
@@ -42,7 +43,6 @@ from propstore.families.temporal import (
     TemporalRepository,
     stated_provenance,
 )
-from provenance_record import Provenance
 from propstore.world.queries import (
     select_description_temporal_anchors,
     select_happens_before_edges,

@@ -31,10 +31,10 @@ from calibration import (
     log_loss,
 )
 from doxa import Opinion
+from provenance_record import Provenance
 
 from propstore.core.base_rates import BaseRateUnresolved
 from propstore.core.id_types import AssertionId
-from provenance_record import Provenance
 
 __all__ = [
     "CalibrationSource",

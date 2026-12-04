@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import pytest
 from doxa import Opinion
-
 from provenance_record import ProvenanceStatus
+
 from propstore.source_trust_argumentation import (
     RuleFiring,
     SourceTrustResult,

@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Annotated
 
 import msgspec
+from provenance_record import Provenance, ProvenanceStatus
 from quire.charter_class import CharterDoc, charter, charter_field
 from quire.charters import charter_catalog
 from quire.family_store import DocumentFamilyStore
@@ -46,7 +47,6 @@ from quire.sqlalchemy_store import create_sqlalchemy_store, writable_session
 
 from propstore.core.lemon.temporal import HappensBeforeAccount, validate_temporal_bounds
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
-from provenance_record import Provenance, ProvenanceStatus
 
 _TEMPORAL_CONTRACT_VERSION = "2026.07.21"
 

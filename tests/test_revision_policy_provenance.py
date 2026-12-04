@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from msgspec.structs import replace
-
 from provenance_record import ProvenanceStatus
+
 from propstore.support_revision.decision_trace import RankingProvenance
 from propstore.support_revision.dispatch import dispatch
 from propstore.support_revision.history import (
@@ -119,6 +119,7 @@ def test_ranking_provenance_carries_the_typed_status_not_a_string() -> None:
     place the project is least willing to fabricate confidence.
     """
     from provenance_record import ProvenanceStatus
+
     from propstore.support_revision.decision_trace import RankingProvenance
 
     provenance = RankingProvenance(

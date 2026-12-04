@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from provenance_record import Provenance, ProvenanceStatus
+
 from propstore.core.source_types import SourceKind, SourceOriginType
 from propstore.families.claim_provenance import (
     BundledClaim,
@@ -15,7 +17,6 @@ from propstore.families.sources import (
     SourceClaimsDocument,
     SourceRef,
 )
-from provenance_record import Provenance, ProvenanceStatus
 from propstore.repository import Repository
 from propstore.source.common import init_source_branch, load_source_document
 from propstore.source.indexes import (

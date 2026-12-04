@@ -13,6 +13,7 @@ import pytest
 from argumentation.core.dung import ArgumentationFramework
 from argumentation.probabilistic.probabilistic import ProbabilisticAF
 from doxa import Opinion
+from provenance_record import Provenance, ProvenanceStatus
 
 import propstore.praf.engine as praf_engine
 from propstore.opinion_provenance import OpinionWithProvenance
@@ -23,7 +24,6 @@ from propstore.praf import (
     PropstorePrAF,
     enforce_coh,
 )
-from provenance_record import Provenance, ProvenanceStatus
 
 _STATED = Provenance(status=ProvenanceStatus.STATED)
 

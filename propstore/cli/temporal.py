@@ -12,6 +12,7 @@ failures to exit codes.
 from __future__ import annotations
 
 import click
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.app.temporal import (
     UnknownHappensBeforeAccount,
@@ -33,7 +34,6 @@ from propstore.core.lemon.temporal import (
     OrderingLink,
     TemporalOrderJudgment,
 )
-from provenance_record import Provenance, ProvenanceStatus
 
 _PROVENANCE_CHOICE = click.Choice([status.value for status in ProvenanceStatus])
 _ACCOUNT_CHOICE = click.Choice([account.value for account in HappensBeforeAccount])

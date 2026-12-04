@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import msgspec
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record.notes import write_provenance_note
 
 from propstore.families.registry import (
     PROPSTORE_FAMILY_REGISTRY,
@@ -29,9 +31,6 @@ from propstore.families.registry import (
 )
 from propstore.importing.contract import ImportManifest, ImportResult
 from propstore.importing.snapshot_passes import run_source_import_pipeline
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
-from provenance_record.notes import write_provenance_note
-from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 from propstore.repository import Repository, RepositoryNotFound
 from propstore.source.common import (
     current_source_branch_head,
@@ -48,6 +47,7 @@ from propstore.source.stages import (
     SourceImportAuthoredWrites,
     SourceImportNormalizedWrites,
 )
+from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 
 
 def import_manifest(repo: Repository, manifest: ImportManifest) -> ImportResult:

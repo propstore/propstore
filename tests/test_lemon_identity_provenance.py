@@ -10,6 +10,7 @@ git-note carrier is a later phase) and never enters an identity key.
 from __future__ import annotations
 
 import pytest
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 from propstore.core.lemon import (
     LexicalEntry,
@@ -20,7 +21,6 @@ from propstore.core.lemon import (
     lexical_entry_identity_key,
     lexical_form_identity_key,
 )
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 
 def _provenance(method: str) -> Provenance:

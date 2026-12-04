@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from provenance_record import ProvenanceStatus
+
 from propstore.app.project_init import initialize_project
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
-from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

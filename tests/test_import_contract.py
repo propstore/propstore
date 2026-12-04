@@ -10,6 +10,7 @@ provenance status, and that the typed candidate rows reject empty handles.
 from __future__ import annotations
 
 import pytest
+from provenance_record import ProvenanceStatus
 
 from propstore.core.source_types import SourceKind, SourceOriginType
 from propstore.families.claims import ClaimType
@@ -19,7 +20,6 @@ from propstore.importing.contract import (
     ImportManifest,
     ImportStanceRow,
 )
-from provenance_record import ProvenanceStatus
 from propstore.stances import StanceType
 
 

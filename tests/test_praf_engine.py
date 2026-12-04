@@ -16,6 +16,7 @@ from argumentation.probabilistic.probabilistic import (
     compute_probabilistic_acceptance,
 )
 from doxa import Opinion
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.families.claims import Claim
 from propstore.families.relations import Stance
@@ -27,7 +28,6 @@ from propstore.praf import (
     p_defeat_from_stance,
     p_relation_from_stance,
 )
-from provenance_record import Provenance, ProvenanceStatus
 
 
 def _vacuous() -> Provenance:

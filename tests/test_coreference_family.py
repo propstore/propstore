@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from provenance_record import ProvenanceStatus
 from quire.git_store import GitStore
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
@@ -23,7 +24,6 @@ from propstore.families.coreference import (
     stated_provenance,
 )
 from propstore.families.registry import PROPSTORE_FAMILY_REGISTRY
-from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

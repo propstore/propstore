@@ -14,6 +14,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 
 from propstore.core.source_types import SourceKind, SourceOriginType
 from propstore.families.claims import ClaimType
@@ -24,8 +26,6 @@ from propstore.importing.contract import (
     ImportStanceRow,
 )
 from propstore.importing.repository_import import import_manifest
-from provenance_record import ProvenanceStatus
-from provenance_record.notes import read_provenance_note
 from propstore.repository import Repository
 from propstore.source.common import (
     load_source_claims_document,

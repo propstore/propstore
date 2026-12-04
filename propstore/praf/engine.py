@@ -38,12 +38,12 @@ from argumentation.probabilistic.probabilistic import (
 )
 from doxa import Opinion
 from doxa.opinion import W
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.families.claims import Claim
 from propstore.families.relations import Stance
 from propstore.opinion_provenance import OpinionWithProvenance
 from propstore.probabilistic_relations import ProbabilisticRelation
-from provenance_record import Provenance, ProvenanceStatus
 
 _DOGMATIC_TOL = 1e-9
 _COH_MAX_ITERATIONS = 100

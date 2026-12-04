@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 from condition_ir import KindType
+from provenance_record import Provenance, ProvenanceStatus
+from provenance_record.notes import read_provenance_note, write_provenance_note
 
 from propstore.claim_contracts import validate_claim
 from propstore.compiler.workflows import (
@@ -21,8 +23,6 @@ from propstore.dimensions import ExtraUnitDefinition, UnitConversion
 from propstore.families.claims import Claim, ClaimType, ClaimVariable, Exactness
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
-from provenance_record import Provenance, ProvenanceStatus
-from provenance_record.notes import read_provenance_note, write_provenance_note
 from propstore.repository import Repository
 
 

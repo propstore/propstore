@@ -22,9 +22,9 @@ from collections.abc import Mapping
 from enum import StrEnum
 
 import msgspec
+from provenance_record import Provenance, compose_provenance
 
 from propstore.core.lemon.references import OntologyReference
-from provenance_record import Provenance, compose_provenance
 
 
 class QualiaRole(StrEnum):

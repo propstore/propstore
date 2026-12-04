@@ -23,7 +23,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from doxa import Opinion
-
 from provenance_record import Provenance, ProvenanceStatus
 
 

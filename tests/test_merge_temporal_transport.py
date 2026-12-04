@@ -4,6 +4,7 @@ from pathlib import Path
 
 import msgspec
 import pytest
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 from propstore.app.temporal import temporal_order_between
 from propstore.core.lemon.temporal import HappensBeforeAccount, TemporalOrderVerdict
@@ -17,7 +18,6 @@ from propstore.families.temporal import (
     TemporalFrameDoc,
 )
 from propstore.merge.merge_commit import NonClaimMergeConflict, create_merge_commit
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.verify import verify_claim_tree
 from tests.merge_commit_helpers import author_concept, author_param_claim, init_repo
 

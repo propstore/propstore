@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import pytest
 from doxa import BetaEvidence, Opinion
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.opinion_provenance import OpinionWithProvenance, opinion_or_vacuous
-from provenance_record import Provenance, ProvenanceStatus
 
 # --- doxa.Opinion as propstore relies on it (Jøsang 2001) ---
 

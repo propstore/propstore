@@ -24,6 +24,7 @@ import gunray
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import Provenance, ProvenanceStatus
 from provenance_semiring import (
     NogoodWitness,
     ProvenanceNogood,
@@ -67,7 +68,6 @@ from propstore.grounding.bundle import (
 )
 from propstore.grounding.grounder import ground
 from propstore.grounding.predicates import PredicateRegistry
-from provenance_record import Provenance, ProvenanceStatus
 from propstore.world.types import (
     ATMSConceptFutureStatusEntry,
     ATMSConceptStabilityReport,

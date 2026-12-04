@@ -3,6 +3,7 @@
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from provenance_record import ProvenanceStatus
 
 from propstore.core.active_claims import ActiveClaim
 from propstore.families.claim_quantitative import (
@@ -12,7 +13,6 @@ from propstore.families.claim_quantitative import (
     RelativeUncertainty,
 )
 from propstore.preference import claim_strength, metadata_strength_vector
-from provenance_record import ProvenanceStatus
 
 
 def test_named_heuristic_matches_claim_strength() -> None:

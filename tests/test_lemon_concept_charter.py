@@ -10,6 +10,7 @@ content intact, while a flat pre-lemon shape is rejected at the document boundar
 from __future__ import annotations
 
 import pytest
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from quire.documents import DocumentSchemaError
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
@@ -29,7 +30,6 @@ from propstore.core.lemon import (
     TypeConstraint,
 )
 from propstore.families.concepts import Concept
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.storage import ConceptRepository
 
 

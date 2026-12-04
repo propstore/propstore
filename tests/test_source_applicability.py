@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 from condition_ir import ConceptInfo, KindType
+from provenance_record import Provenance, ProvenanceStatus
 
 from propstore.compiler.context import CompilationContext
 from propstore.compiler.ir import ClaimCheckedBundle
@@ -21,7 +22,6 @@ from propstore.merge.merge_commit import (
     QuarantinedMergeClaimsError,
     _read_branch_merge_claims,
 )
-from provenance_record import Provenance, ProvenanceStatus
 from propstore.repository import Repository
 from propstore.world import RenderPolicy, WorldQuery
 from propstore.world.bound import recomputed_conflicts

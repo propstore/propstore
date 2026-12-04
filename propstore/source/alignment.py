@@ -20,6 +20,8 @@ from argumentation.frameworks.partial_af import (
     skeptically_accepted_arguments,
 )
 from doxa import Opinion
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 
 from propstore.core.lemon import LexicalEntry
 from propstore.families.alignment import (
@@ -33,8 +35,6 @@ from propstore.families.alignment import (
 )
 from propstore.families.concepts import Concept, ConceptStatus
 from propstore.families.identity.concepts import derive_concept_artifact_id
-from provenance_record import ProvenanceStatus
-from provenance_record.notes import read_provenance_note
 from propstore.repository import Repository
 from propstore.source.common import normalize_source_slug
 from propstore.source.stages import AlignRepositorySnapshotsRequest

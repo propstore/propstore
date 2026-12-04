@@ -17,8 +17,8 @@ carries the enum and lives on its own field.
 from __future__ import annotations
 
 import msgspec
-
 from provenance_record import ProvenanceStatus
+
 from propstore.support_revision.integrity_constraints import IntegrityConstraintSpec
 
 

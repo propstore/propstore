@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from provenance_record import Provenance
 from quire.sqlalchemy_store import readonly_session
 
 from propstore.core.lemon.coreference import coreference_query
@@ -43,7 +44,6 @@ from propstore.families.coreference import (
     derive_coreference_argument_id,
     stated_provenance,
 )
-from provenance_record import Provenance
 from propstore.world.queries import select_coreference_merge_arguments
 
 if TYPE_CHECKING:

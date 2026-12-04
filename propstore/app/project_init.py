@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import msgspec
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 from propstore.core.lemon import (
     DescriptionKind,
@@ -38,7 +39,6 @@ from propstore.core.lemon.proto_roles import GradedEntailment
 from propstore.dimensions import UnitConversion
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition, KindType
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.repository import Repository
 from propstore.resources import iter_resource_files, load_resource_text
 

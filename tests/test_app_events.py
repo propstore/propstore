@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from provenance_record import ProvenanceStatus
+
 from propstore.app.events import (
     CoreferenceClustersReport,
     UnknownCoreferenceArgument,
@@ -21,7 +23,6 @@ from propstore.app.events import (
 )
 from propstore.core.reasoning import ArgumentationSemantics
 from propstore.core.render_policy import RenderPolicy
-from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

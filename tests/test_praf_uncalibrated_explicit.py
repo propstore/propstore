@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from argumentation.core.bipolar import BipolarArgumentationFramework
 from argumentation.core.dung import ArgumentationFramework
+from provenance_record import ProvenanceStatus
 
 from propstore.core.analyzers import SharedAnalyzerInput, build_praf_from_shared_input
 from propstore.families.claims import Claim
 from propstore.probabilistic_relations import ClaimGraphRelations
-from provenance_record import ProvenanceStatus
 
 
 def test_uncalibrated_arguments_remain_vacuous_in_kernel_framework() -> None:

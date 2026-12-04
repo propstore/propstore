@@ -30,7 +30,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 import yaml
 from argumentation.core.dung import ArgumentationFramework, grounded_extension
 from doxa import Opinion
-
 from provenance_record import ProvenanceStatus
 
 if TYPE_CHECKING:

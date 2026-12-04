@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Annotated
 
 import msgspec
+from provenance_record import Provenance, ProvenanceStatus
 from quire.artifacts import BranchPlacement, FlatYamlPlacement
 from quire.canonical import canonical_json_sha256
 from quire.charter_class import CharterDoc, charter, charter_field
@@ -47,7 +48,6 @@ from quire.sqlalchemy_schema import SqlAlchemySchema, build_sqlalchemy_schema
 from quire.sqlalchemy_store import create_sqlalchemy_store, writable_session
 
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
-from provenance_record import Provenance, ProvenanceStatus
 
 COREFERENCE_PROPOSAL_BRANCH = BranchPlacement(
     policy="fixed", fixed_branch="proposal/coreference"
