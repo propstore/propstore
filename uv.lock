@@ -250,7 +250,7 @@ wheels = [
 [[package]]
 name = "bridgman"
 version = "0.3.0"
-source = { git = "https://github.com/propstore/bridgman?rev=f6184f6b58372a8e77c69e78f7feebf6db457be3#f6184f6b58372a8e77c69e78f7feebf6db457be3" }
+source = { git = "https://github.com/propstore/bridgman?rev=9da14788b4439c8d551085d8ae7e2f939ffc1fbd#9da14788b4439c8d551085d8ae7e2f939ffc1fbd" }
 
 [[package]]
 name = "calibration"
@@ -1884,7 +1884,7 @@ dev = [
 requires-dist = [
     { name = "assignment-selection", git = "https://github.com/propstore/assignment-selection.git?rev=5816c20b8247898fa96e02e6e42e66b69987dfc7" },
     { name = "ast-equiv", git = "https://github.com/ctoth/ast-equiv?rev=0f249e75ae659854a06f20097a474c70bde415a0" },
-    { name = "bridgman", git = "https://github.com/propstore/bridgman?rev=f6184f6b58372a8e77c69e78f7feebf6db457be3" },
+    { name = "bridgman", git = "https://github.com/propstore/bridgman?rev=9da14788b4439c8d551085d8ae7e2f939ffc1fbd" },
     { name = "calibration", git = "https://github.com/ctoth/calibration?rev=aa8e0625d41108cec245eead06cfbba847cc0458" },
     { name = "causal-models", git = "https://github.com/ctoth/causal-models?rev=21d6b1e341c42ae4db57309bab48f1994a9d734f" },
     { name = "cel-parser", git = "https://github.com/ctoth/cel-parser.git?rev=96fc4808ef78257ea03549e6298629a9583865c8" },

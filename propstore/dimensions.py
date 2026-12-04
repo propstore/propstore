@@ -24,7 +24,7 @@ from typing import Any, Protocol
 
 import msgspec
 import pint
-from bridgman import canonicalize_dims, dims_equal, mul_dims, pow_dims
+from bridgman import Dimensions, canonicalize_dims, dims_equal, mul_dims, pow_dims
 
 
 class UnitConversion(msgspec.Struct, frozen=True):
@@ -337,14 +337,14 @@ def required_dimensions(form_def: DimensionalForm) -> dict[str, int]:
 # ── Dimensional algebra (composed from bridgman, no re-spelling) ──────────
 
 
-def product_dimensions(factors: Sequence[tuple[dict[str, int], int]]) -> dict[str, int]:
+def product_dimensions(factors: Sequence[tuple[dict[str, int], int]]) -> Dimensions:
     """Combine ``(dimensions, exponent)`` factors into one canonical signature.
 
     Pure composition of ``bridgman.pow_dims`` / ``mul_dims`` / ``canonicalize_dims``
     — the dimensional algebra is bridgman's; propstore only supplies the factors.
     """
 
-    result: dict[str, int] = {}
+    result: Dimensions = {}
     for dimensions, exponent in factors:
         result = mul_dims(result, pow_dims(canonicalize_dims(dimensions), exponent))
     return canonicalize_dims(result)

@@ -20,7 +20,7 @@ dependencies = [
     "assignment-selection @ git+https://github.com/propstore/assignment-selection.git@5816c20b8247898fa96e02e6e42e66b69987dfc7",
     "doxa @ git+https://github.com/propstore/doxa.git@ef12c894a6760d9dd86ebcd2c45da679c8928059",
     "same-as @ git+https://github.com/propstore/same-as@f355d244fa6dacf50ec387eb52c085766643d8a5",
-    "bridgman @ git+https://github.com/propstore/bridgman@f6184f6b58372a8e77c69e78f7feebf6db457be3",
+    "bridgman @ git+https://github.com/propstore/bridgman@9da14788b4439c8d551085d8ae7e2f939ffc1fbd",
     "pint>=0.25.3",
     "dulwich>=1.1.0",
     "gunray @ git+https://github.com/propstore/gunray.git@ecabc403cfcef7242e8981e55aca5b54c2cb9b86",
