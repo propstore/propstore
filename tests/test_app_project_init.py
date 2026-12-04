@@ -12,7 +12,7 @@ from pathlib import Path
 from propstore.app.project_init import initialize_project
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

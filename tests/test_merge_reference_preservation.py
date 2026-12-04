@@ -27,7 +27,7 @@ from propstore.families.registry import PROPSTORE_FAMILY_REGISTRY
 from propstore.families.relations import Stance
 from propstore.families.sources import SourceMicropublicationDocument
 from propstore.merge.merge_commit import NonClaimMergeConflict, create_merge_commit
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 from propstore.stances import StanceType
 from propstore.verify import verify_claim_tree
 from tests.merge_commit_helpers import author_concept, author_param_claim, init_repo

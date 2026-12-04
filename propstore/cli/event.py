@@ -36,7 +36,7 @@ from propstore.cli.helpers import (
 from propstore.cli.output import emit
 from propstore.core.reasoning import ArgumentationSemantics
 from propstore.core.render_policy import RenderPolicy
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 _SEMANTICS_CHOICE = click.Choice(["grounded", "preferred"])
 _PROVENANCE_CHOICE = click.Choice([status.value for status in ProvenanceStatus])

@@ -19,12 +19,8 @@ from propstore.core.lemon import (
 from propstore.families.claims import Claim, ClaimType, ClaimVariable
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
-from propstore.provenance import (
-    Provenance,
-    ProvenanceStatus,
-    read_provenance_note,
-    write_provenance_note,
-)
+from provenance_record import Provenance, ProvenanceStatus
+from provenance_record.notes import read_provenance_note, write_provenance_note
 from propstore.repository import Repository
 
 

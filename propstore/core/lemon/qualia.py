@@ -5,7 +5,7 @@ FORMAL, CONSTITUTIVE, TELIC, AGENTIVE — as bundles of provenance-bearing
 :class:`QualiaReference` links. Each reference REQUIRES provenance (CLAUDE.md
 honest-ignorance discipline): a qualia link asserts a semantic relation and must
 say where that assertion came from. Provenance is required at construction but
-never enters identity (see :mod:`propstore.provenance`).
+never enters identity (see :mod:`provenance_record`).
 
 Two derived operations matter downstream:
 
@@ -24,7 +24,7 @@ from enum import StrEnum
 import msgspec
 
 from propstore.core.lemon.references import OntologyReference
-from propstore.provenance import Provenance, compose_provenance
+from provenance_record import Provenance, compose_provenance
 
 
 class QualiaRole(StrEnum):

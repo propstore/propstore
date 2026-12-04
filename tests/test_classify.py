@@ -25,7 +25,7 @@ from propstore.heuristic.calibrate import (
     CategoryPriorRegistry,
 )
 from propstore.heuristic.relatable import RelatableClaim
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 from propstore.stances import VALID_STANCE_TYPES
 
 # ---------------------------------------------------------------------------

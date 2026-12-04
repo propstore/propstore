@@ -11,7 +11,7 @@ disbelief ``d``, the unallocated mass is uncertainty ``u``, and the base rate
 Honest ignorance (CLAUDE.md): when no rule fires the prior is *defaulted* to a
 vacuous opinion; when rules fire but none survive the grounded extension the
 prior is *vacuous*; only when a firing survives is the result *calibrated*. The
-typed :class:`~propstore.provenance.ProvenanceStatus` records which case held, so
+typed :class:`~provenance_record.ProvenanceStatus` records which case held, so
 a vacuous prior is never mistaken for evidence.
 
 This module owns the pure, repository-free projection. Wiring it to a source
@@ -31,7 +31,7 @@ import yaml
 from argumentation.core.dung import ArgumentationFramework, grounded_extension
 from doxa import Opinion
 
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 
 if TYPE_CHECKING:
     from propstore.repository import Repository

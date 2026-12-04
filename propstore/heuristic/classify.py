@@ -7,7 +7,7 @@ threshold.
 
 Honest ignorance (CLAUDE.md): a classifier that fails, abstains, or cannot
 resolve a base rate yields a *vacuous* :class:`doxa.Opinion` paired with vacuous
-:class:`~propstore.provenance.Provenance` — never a fabricated number and never a
+:class:`~provenance_record.Provenance` — never a fabricated number and never a
 reverse stance inferred from the forward direction. A non-vacuous opinion carries
 the provenance of the base rate it was resolved against.
 
@@ -37,7 +37,7 @@ from doxa import Opinion
 from propstore.core.base_rates import BaseRateUnresolved
 from propstore.heuristic.calibrate import CategoryPriorRegistry, categorical_to_opinion
 from propstore.heuristic.relatable import RelatableClaim
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 from propstore.stances import VALID_STANCE_TYPES, StanceType
 
 logger = logging.getLogger(__name__)

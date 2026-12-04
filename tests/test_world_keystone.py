@@ -60,7 +60,7 @@ from propstore.propagation import (
     evaluate_parameterization,
     rewrite_parameterization_symbols,
 )
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.reporting import JsonReportMixin, json_ready
 
 # --- id_types -------------------------------------------------------------

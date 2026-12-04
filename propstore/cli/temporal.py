@@ -33,7 +33,7 @@ from propstore.core.lemon.temporal import (
     OrderingLink,
     TemporalOrderJudgment,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 _PROVENANCE_CHOICE = click.Choice([status.value for status in ProvenanceStatus])
 _ACCOUNT_CHOICE = click.Choice([account.value for account in HappensBeforeAccount])

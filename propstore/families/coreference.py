@@ -47,7 +47,7 @@ from quire.sqlalchemy_schema import SqlAlchemySchema, build_sqlalchemy_schema
 from quire.sqlalchemy_store import create_sqlalchemy_store, writable_session
 
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 COREFERENCE_PROPOSAL_BRANCH = BranchPlacement(
     policy="fixed", fixed_branch="proposal/coreference"

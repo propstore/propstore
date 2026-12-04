@@ -43,7 +43,7 @@ from propstore.families.coreference import (
     derive_coreference_argument_id,
     stated_provenance,
 )
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 from propstore.world.queries import select_coreference_merge_arguments
 
 if TYPE_CHECKING:

@@ -36,7 +36,8 @@ from propstore.families.concepts import Concept
 from propstore.families.contexts import Context
 from propstore.families.forms import FormDefinition
 from propstore.families.sources import SourceConceptFormParametersDocument
-from propstore.provenance import ProvenanceStatus, read_provenance_note
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 from propstore.repository import Repository
 from propstore.source import (
     finalize_source_branch,

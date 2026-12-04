@@ -34,7 +34,7 @@ from doxa import Opinion
 
 from propstore.core.base_rates import BaseRateUnresolved
 from propstore.core.id_types import AssertionId
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 
 __all__ = [
     "CalibrationSource",

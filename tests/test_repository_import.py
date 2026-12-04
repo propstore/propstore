@@ -23,7 +23,8 @@ from propstore.importing.repository_import import (
     commit_repository_import,
     plan_repository_import,
 )
-from propstore.provenance import ProvenanceStatus, read_provenance_note
+from provenance_record import ProvenanceStatus
+from provenance_record.notes import read_provenance_note
 from propstore.repository import Repository
 from propstore.source.common import normalize_source_slug
 from propstore.stances import StanceType

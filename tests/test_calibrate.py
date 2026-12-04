@@ -24,7 +24,7 @@ from propstore.heuristic.calibrate import (
     categorical_to_opinion,
     expected_calibration_error,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 
 def _category_prior(category: str, value: float = 0.5) -> CategoryPrior:

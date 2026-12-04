@@ -23,7 +23,7 @@ from propstore.praf import (
     PropstorePrAF,
     enforce_coh,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 _STATED = Provenance(status=ProvenanceStatus.STATED)
 

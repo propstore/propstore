@@ -21,7 +21,7 @@ from propstore.merge.merge_commit import (
     QuarantinedMergeClaimsError,
     _read_branch_merge_claims,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 from propstore.repository import Repository
 from propstore.world import RenderPolicy, WorldQuery
 from propstore.world.bound import recomputed_conflicts

@@ -20,7 +20,7 @@ from propstore.core.lemon import (
     lexical_entry_identity_key,
     lexical_form_identity_key,
 )
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 
 
 def _provenance(method: str) -> Provenance:

@@ -33,7 +33,7 @@ from propstore.families.sources import (
     SourceStancesDocument,
     SourceTrustDocument,
 )
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 from propstore.uri import ni_uri_for_file
 from propstore.uri import source_tag_uri as _mint_source_tag_uri

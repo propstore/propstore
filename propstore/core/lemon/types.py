@@ -30,7 +30,7 @@ from propstore.core.lemon.forms import LexicalForm, fold_text, require_text
 from propstore.core.lemon.proto_roles import ProtoRoleBundle
 from propstore.core.lemon.qualia import QualiaStructure
 from propstore.core.lemon.references import OntologyReference
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 
 
 class LexicalSense(msgspec.Struct, frozen=True, forbid_unknown_fields=True):

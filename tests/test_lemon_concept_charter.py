@@ -29,7 +29,7 @@ from propstore.core.lemon import (
     TypeConstraint,
 )
 from propstore.families.concepts import Concept
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.storage import ConceptRepository
 
 

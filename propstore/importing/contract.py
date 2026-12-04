@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from propstore.core.scalars import ScalarValue, validate_scalar_value
 from propstore.core.source_types import SourceKind, SourceOriginType
 from propstore.families.claims import ClaimType
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.stances import StanceType, coerce_stance_type
 
 _IMPORT_PROVENANCE_STATUSES = (ProvenanceStatus.STATED, ProvenanceStatus.DEFAULTED)

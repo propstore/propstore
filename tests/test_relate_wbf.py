@@ -19,7 +19,7 @@ from propstore.heuristic.calibrate import (
     CorpusCalibrator,
     categorical_to_opinion,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 
 def _category_prior_registry() -> CategoryPriorRegistry:

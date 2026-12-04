@@ -24,7 +24,7 @@ from propstore.core.base_rates import (
     construct_assertion_opinion,
 )
 from propstore.core.id_types import AssertionId
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 
 def _aid(name: str) -> AssertionId:

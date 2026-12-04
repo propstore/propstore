@@ -42,7 +42,7 @@ from propstore.families.temporal import (
     TemporalRepository,
     stated_provenance,
 )
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 from propstore.world.queries import (
     select_description_temporal_anchors,
     select_happens_before_edges,

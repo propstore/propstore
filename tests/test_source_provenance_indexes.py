@@ -15,7 +15,7 @@ from propstore.families.sources import (
     SourceClaimsDocument,
     SourceRef,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 from propstore.repository import Repository
 from propstore.source.common import init_source_branch, load_source_document
 from propstore.source.indexes import (

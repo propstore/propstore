@@ -21,7 +21,7 @@ from propstore.app.events import (
 )
 from propstore.core.reasoning import ArgumentationSemantics
 from propstore.core.render_policy import RenderPolicy
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

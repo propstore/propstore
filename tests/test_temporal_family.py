@@ -24,7 +24,7 @@ from propstore.families.temporal import (
     TemporalRepository,
     stated_provenance,
 )
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 
 
 def test_families_are_registered() -> None:

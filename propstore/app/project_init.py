@@ -38,7 +38,7 @@ from propstore.core.lemon.proto_roles import GradedEntailment
 from propstore.dimensions import UnitConversion
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition, KindType
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.repository import Repository
 from propstore.resources import iter_resource_files, load_resource_text
 

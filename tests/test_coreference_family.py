@@ -23,7 +23,7 @@ from propstore.families.coreference import (
     stated_provenance,
 )
 from propstore.families.registry import PROPSTORE_FAMILY_REGISTRY
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 
 

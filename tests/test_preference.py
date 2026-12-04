@@ -12,7 +12,7 @@ from propstore.families.claim_quantitative import (
     RelativeUncertainty,
 )
 from propstore.preference import claim_strength, metadata_strength_vector
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 
 
 def test_named_heuristic_matches_claim_strength() -> None:

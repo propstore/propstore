@@ -46,7 +46,7 @@ from quire.sqlalchemy_store import create_sqlalchemy_store, writable_session
 
 from propstore.core.lemon.temporal import HappensBeforeAccount, validate_temporal_bounds
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 _TEMPORAL_CONTRACT_VERSION = "2026.07.21"
 

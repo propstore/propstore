@@ -31,7 +31,7 @@ from belief_set import (
 from belief_set.agm import extend_state
 from msgspec.structs import replace as replace_struct
 
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.support_revision.decision_trace import (
     DecisionTrace,
     ICMergeTrace,

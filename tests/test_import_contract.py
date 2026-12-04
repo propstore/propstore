@@ -19,7 +19,7 @@ from propstore.importing.contract import (
     ImportManifest,
     ImportStanceRow,
 )
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.stances import StanceType
 
 

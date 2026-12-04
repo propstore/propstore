@@ -63,12 +63,9 @@ from propstore.families.sources import (
     SourceTrustDocument,
     SourceTrustPriorDocument,
 )
-from propstore.provenance import (
-    Provenance,
-    ProvenanceStatus,
-    ProvenanceWitness,
-    write_provenance_note,
-)
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record.notes import write_provenance_note
+from propstore.storage.git_policy import PROPSTORE_GIT_POLICY
 from propstore.repository import Repository
 from propstore.source_trust_argumentation import calibrate_source_trust
 
@@ -872,6 +869,7 @@ def promote_source_branch(
             derived_from=() if source_branch_tip is None else (source_branch_tip,),
             operations=("promote",),
         ),
+        author=PROPSTORE_GIT_POLICY.author,
     )
 
     _commit_promote_time_trust_calibration(repo, source_name, promotion_commit_sha=sha)

@@ -21,7 +21,7 @@ from doxa import Opinion
 
 from propstore.core.active_claims import ActiveClaim
 from propstore.families.claims import Claim
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 _METADATA_STRENGTH_BASE_RATE = 0.5
 

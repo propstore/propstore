@@ -12,7 +12,7 @@ import pytest
 
 from propstore.opinion_provenance import OpinionWithProvenance
 from propstore.praf.engine import _defeat_summary_opinion
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 
 
 @pytest.mark.parametrize("probability", [0.0, 0.25, 0.5, 0.75, 1.0, 1e-9, 0.999999])

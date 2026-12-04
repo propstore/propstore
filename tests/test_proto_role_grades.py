@@ -26,7 +26,7 @@ from propstore.importing.repository_import import (
     commit_repository_import,
     plan_repository_import,
 )
-from propstore.provenance import Provenance, ProvenanceStatus, ProvenanceWitness
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.repository import Repository
 from propstore.storage import ConceptRepository
 

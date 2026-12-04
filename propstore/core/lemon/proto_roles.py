@@ -19,7 +19,7 @@ from enum import StrEnum
 import msgspec
 
 from propstore.core.scalars import validate_scalar_value
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 
 
 class ProtoAgentProperty(StrEnum):

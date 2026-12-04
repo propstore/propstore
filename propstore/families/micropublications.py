@@ -10,7 +10,7 @@ on the fields, so the family registry's foreign-key graph for this family is
 derived (PLAN.md §12.6 names micropublications as one of the two hardest families
 the charter→FK derivation must cover). ``stance`` reuses the one
 :class:`~propstore.stances.StanceType`; ``provenance`` reuses the one
-:class:`~propstore.provenance.Provenance`. There is no ``MicropublicationDocument``
+:class:`~provenance_record.Provenance`. There is no ``MicropublicationDocument``
 second spelling.
 """
 
@@ -23,7 +23,7 @@ from quire.charter_class import CharterDoc, charter, charter_field
 from quire.references import ForeignKeySpec
 
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 from propstore.stances import StanceType
 
 

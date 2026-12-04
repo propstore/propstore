@@ -61,7 +61,7 @@ from condition_ir import (
 from condition_ir.solver import SolverUnknown
 
 from propstore.core.scalars import ScalarValue, validate_scalar_value
-from propstore.provenance import Provenance
+from provenance_record import Provenance
 
 
 class AllenRelation(StrEnum):

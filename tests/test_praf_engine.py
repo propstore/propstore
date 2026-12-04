@@ -27,7 +27,7 @@ from propstore.praf import (
     p_defeat_from_stance,
     p_relation_from_stance,
 )
-from propstore.provenance import Provenance, ProvenanceStatus
+from provenance_record import Provenance, ProvenanceStatus
 
 
 def _vacuous() -> Provenance:

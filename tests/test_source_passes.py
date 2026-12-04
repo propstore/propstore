@@ -21,7 +21,7 @@ from propstore.importing.contract import (
     ImportManifest,
     ImportStanceRow,
 )
-from propstore.provenance import ProvenanceStatus
+from provenance_record import ProvenanceStatus
 from propstore.repository import Repository
 from propstore.source.common import (
     init_source_branch,
