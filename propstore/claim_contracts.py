@@ -27,7 +27,7 @@ from tokenize import TokenError
 from typing import TYPE_CHECKING
 
 from ast_equiv import AlgorithmParseError, extract_free_variables, parse_algorithm
-from bridgman import DimensionalError, canonicalize_dims, verify_expr
+from bridgman import DimensionError, Dimensions, canonicalize_dims, verify_expr
 from condition_ir import ConceptInfo, KindType
 from human_to_sympy import generate_sympy_rhs_with_error, parse_symbolic
 
@@ -382,7 +382,7 @@ def _check_equation_dimensions(
         )
         return tuple(problems)
 
-    def dimensions(concept_id: str | None, label: str) -> dict[str, int] | None:
+    def dimensions(concept_id: str | None, label: str) -> Dimensions | None:
         concept = context.concepts_by_id.get(concept_id or "")
         if concept is None:
             problem(
@@ -438,7 +438,7 @@ def _check_equation_dimensions(
         )
         return tuple(problems)
 
-    dim_map: dict[str, dict[str, int]] = {}
+    dim_map: dict[str, Dimensions] = {}
     for symbol in sorted(parsed.free_symbols, key=str):
         symbol_name = str(symbol)
         bindings = [
@@ -498,7 +498,7 @@ def _check_equation_dimensions(
     details = "; ".join(evidence)
     try:
         verified = verify_expr(parsed, dim_map)
-    except (DimensionalError, KeyError, TypeError, ValueError, RecursionError) as exc:
+    except (DimensionError, KeyError, TypeError, ValueError, RecursionError) as exc:
         problem(
             "claim.dimension.algebra.invalid",
             f"dimensional algebra failed: {exc}; {details}",
