@@ -19,7 +19,7 @@ dependencies = [
     "formal-argumentation @ git+https://github.com/ctoth/argumentation.git@978b10edb8eaf106f64cd760cfeedce1c3cbb237",
     "assignment-selection @ git+https://github.com/propstore/assignment-selection.git@5816c20b8247898fa96e02e6e42e66b69987dfc7",
     "doxa @ git+https://github.com/propstore/doxa.git@ef12c894a6760d9dd86ebcd2c45da679c8928059",
-    "same-as @ git+https://github.com/propstore/same-as@f355d244fa6dacf50ec387eb52c085766643d8a5",
+    "same-as @ git+https://github.com/propstore/same-as@dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc",
     "bridgman @ git+https://github.com/propstore/bridgman@9da14788b4439c8d551085d8ae7e2f939ffc1fbd",
     "pint>=0.25.3",
     "dulwich>=1.1.0",
@@ -31,7 +31,7 @@ dependencies = [
     "uvicorn>=0.45.0",
     "formal-belief-set @ git+https://github.com/ctoth/belief-set@c31e5b8bd3d5005b68134fcaaf7b0fb4608d5ed8",
     "provenance-semiring @ git+https://github.com/propstore/provenance-semiring.git@3cfdd459069342b9ddd7f75ed2dbb41335a7cd72",
-    "provenance-record @ git+https://github.com/propstore/provenance-record@94aa3d48864bdf0461155ef809ea9555d6c4df7d",
+    "provenance-record @ git+https://github.com/propstore/provenance-record@35c3beabb7f44e1779fd8c4d536dcc6503470f6d",
     "condition-ir @ git+https://github.com/ctoth/condition-ir.git@f24c42122e8a9ad39073db4801be78053d0ad55f",
     "causal-models @ git+https://github.com/ctoth/causal-models@21d6b1e341c42ae4db57309bab48f1994a9d734f",
     "calibration @ git+https://github.com/ctoth/calibration@aa8e0625d41108cec245eead06cfbba847cc0458",
@@ -83,7 +83,7 @@ markers = [
 exclude-newer = "14 days"
 
 [tool.uv.sources]
-quire = { git = "https://github.com/propstore/quire", rev = "862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+quire = { git = "https://github.com/propstore/quire", rev = "619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" }
 sqlalchemy-fts5 = { git = "https://github.com/ctoth/sqlalchemy-fts5", rev = "ac6d05968f2f3bcf61c20a09efa41de4a605560d" }
 
 [dependency-groups]

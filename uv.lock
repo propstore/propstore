@@ -1904,13 +1904,13 @@ requires-dist = [
     { name = "litellm", marker = "extra == 'embeddings'", specifier = ">=1.0" },
     { name = "msgspec", specifier = ">=0.19.0" },
     { name = "pint", specifier = ">=0.25.3" },
-    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d" },
+    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=35c3beabb7f44e1779fd8c4d536dcc6503470f6d" },
     { name = "provenance-semiring", git = "https://github.com/propstore/provenance-semiring.git?rev=3cfdd459069342b9ddd7f75ed2dbb41335a7cd72" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "quire", git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" },
+    { name = "quire", git = "https://github.com/propstore/quire?rev=619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" },
     { name = "rfc8785", specifier = ">=0.1.4" },
     { name = "rich", specifier = ">=13.7" },
-    { name = "same-as", git = "https://github.com/propstore/same-as?rev=f355d244fa6dacf50ec387eb52c085766643d8a5" },
+    { name = "same-as", git = "https://github.com/propstore/same-as?rev=dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc" },
     { name = "sqlalchemy", specifier = ">=2.0" },
     { name = "sqlalchemy-fts5", git = "https://github.com/ctoth/sqlalchemy-fts5?rev=ac6d05968f2f3bcf61c20a09efa41de4a605560d" },
     { name = "sqlite-vec", marker = "extra == 'embeddings'", specifier = ">=0.1" },
@@ -1939,7 +1939,7 @@ dev = [
 [[package]]
 name = "provenance-record"
 version = "0.1.0"
-source = { git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d#94aa3d48864bdf0461155ef809ea9555d6c4df7d" }
+source = { git = "https://github.com/propstore/provenance-record?rev=35c3beabb7f44e1779fd8c4d536dcc6503470f6d#35c3beabb7f44e1779fd8c4d536dcc6503470f6d" }
 dependencies = [
     { name = "dulwich" },
     { name = "msgspec" },
@@ -2253,7 +2253,7 @@ wheels = [
 [[package]]
 name = "quire"
 version = "0.2.0"
-source = { git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3#862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+source = { git = "https://github.com/propstore/quire?rev=619d35cac56f6e2713f8f76bee3dd3ac9f606ad8#619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" }
 dependencies = [
     { name = "dulwich" },
     { name = "msgspec" },
@@ -2563,7 +2563,7 @@ wheels = [
 [[package]]
 name = "same-as"
 version = "0.1.0"
-source = { git = "https://github.com/propstore/same-as?rev=f355d244fa6dacf50ec387eb52c085766643d8a5#f355d244fa6dacf50ec387eb52c085766643d8a5" }
+source = { git = "https://github.com/propstore/same-as?rev=dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc#dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc" }
 dependencies = [
     { name = "doxa" },
     { name = "msgspec" },
