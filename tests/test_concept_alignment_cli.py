@@ -6,16 +6,12 @@ from pathlib import Path
 
 from click.testing import CliRunner, Result
 from condition_ir import KindType
+from description_kinds import OntologyReference
 from provenance_record import ProvenanceStatus
 from provenance_record.notes import read_provenance_note
 
 from propstore.cli import cli
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.alignment import ConceptAlignmentArtifact, ConceptAlignmentRef
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition

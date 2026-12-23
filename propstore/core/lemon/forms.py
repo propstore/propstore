@@ -12,15 +12,7 @@ enforceable — constructing a form with a dimensional keyword raises ``TypeErro
 from __future__ import annotations
 
 import msgspec
-
-
-def require_text(value: str, field: str) -> str:
-    """Return ``value`` stripped, raising ``ValueError`` if it is blank."""
-
-    cleaned = value.strip()
-    if not cleaned:
-        raise ValueError(f"{field} must be non-empty")
-    return cleaned
+from description_kinds import require_text
 
 
 def fold_text(value: str) -> str:

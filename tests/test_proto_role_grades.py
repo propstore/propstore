@@ -6,22 +6,20 @@ from pathlib import Path
 
 import msgspec
 import pytest
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
-from quire.sqlalchemy_store import readonly_session
-from sqlalchemy import select
-
-from propstore.core.lemon import (
+from description_kinds import (
     DescriptionKind,
     GradedEntailment,
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
     OntologyReference,
     ParticipantSlot,
     ProtoAgentProperty,
     ProtoPatientProperty,
     ProtoRoleBundle,
 )
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
+from quire.sqlalchemy_store import readonly_session
+from sqlalchemy import select
+
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.concepts import Concept
 from propstore.importing.repository_import import (
     commit_repository_import,
@@ -88,32 +86,6 @@ def _concept(value: float) -> Concept:
             ),
         ),
     )
-
-
-@NONFINITE
-def test_nonfinite_grade_rejected_at_construction(value: float) -> None:
-    with pytest.raises(ValueError, match="scalar float must be finite"):
-        _entailment(value)
-
-
-@pytest.mark.parametrize("value", [False, True])
-def test_boolean_grade_rejected_at_construction(value: bool) -> None:
-    with pytest.raises(ValueError, match="graded entailment value must be numeric"):
-        _entailment(value)
-
-
-@NONFINITE
-@pytest.mark.parametrize("decoder", ["convert", "msgpack"])
-def test_nonfinite_grade_rejected_at_typed_decode(value: float, decoder: str) -> None:
-    payload = msgspec.to_builtins(_entailment(0.5))
-    payload["value"] = value
-    with pytest.raises(msgspec.ValidationError, match="scalar float must be finite"):
-        if decoder == "convert":
-            msgspec.convert(payload, type=GradedEntailment)
-        else:
-            msgspec.msgpack.decode(
-                msgspec.msgpack.encode(payload), type=GradedEntailment
-            )
 
 
 @NONFINITE

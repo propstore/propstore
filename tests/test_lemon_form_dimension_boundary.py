@@ -11,14 +11,10 @@ from __future__ import annotations
 import bridgman
 import pytest
 from condition_ir import KindType
+from description_kinds import OntologyReference
 
 from propstore import dimensions
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.forms import FormDefinition, FormRepository
 
 

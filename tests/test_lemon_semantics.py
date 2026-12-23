@@ -1,6 +1,6 @@
-"""Sense-level lemon semantics: Pustejovsky qualia, Dowty proto-roles,
-description-kind slots, render-time Dung coreference, Allen temporal via
-condition-ir, and account-sensitive causal transitivity.
+"""Sense-level lemon semantics: Pustejovsky qualia, sense content, render-time
+Dung coreference, and Allen temporal via condition-ir. Description kinds and
+Dowty proto-roles are tested in the ``description-kinds`` package that owns them.
 
 Ported (behavioral) from the May-16 reference ``test_lemon_phase3_semantics.py``,
 repointed to ``propstore.core.lemon`` + the substrate packages
@@ -13,6 +13,14 @@ from __future__ import annotations
 
 import pytest
 from argumentation.core.dung import ArgumentationFramework
+from description_kinds import (
+    DescriptionKind,
+    GradedEntailment,
+    OntologyReference,
+    ParticipantSlot,
+    ProtoAgentProperty,
+    ProtoRoleBundle,
+)
 from hypothesis import given, settings
 from hypothesis import strategies as st
 from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
@@ -20,41 +28,26 @@ from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from propstore.core.lemon import (
     AllenRelation,
     AllenVerdict,
-    CausalAccount,
-    CausalConnectionAssertion,
+    CoreferenceMergeArgument,
     CoreferenceQuery,
-    DescriptionClaim,
-    DescriptionKind,
     DescriptionKindMergeProtocol,
     DescriptionTemporalAnchor,
-    GradedEntailment,
     HappensBeforeAccount,
     HappensBeforeEdge,
     LexicalSense,
-    OntologyReference,
     OrderingEvidenceKind,
     OrderingLink,
-    ParticipantSlot,
-    ProtoAgentProperty,
-    ProtoPatientProperty,
-    ProtoRoleBundle,
     QualiaReference,
     QualiaRole,
     QualiaStructure,
-    SlotBinding,
     TemporalFrame,
     TemporalOrderVerdict,
     TypeConstraint,
-    causal_transitivity_allowed,
     coerce_via_qualia,
-    coreference_argument,
     coreference_query,
     description_temporal_relation,
-    predicted_subject_role,
-    proto_agent_weight,
     purposive_chain,
     temporal_order,
-    validate_slot_bindings,
 )
 
 _uri_text = st.text(
@@ -149,68 +142,6 @@ def test_telic_qualia_chain_is_recoverable(
     )
 
 
-# --- Dowty proto-roles ------------------------------------------------------
-
-
-@pytest.mark.property
-@given(
-    value=st.floats(allow_nan=False, allow_infinity=False, min_value=0.0, max_value=1.0)
-)
-@settings(deadline=None)
-def test_proto_role_entailments_are_graded_and_provenance_bearing(value: float) -> None:
-    entailment = GradedEntailment(
-        property=ProtoAgentProperty.VOLITION,
-        value=value,
-        provenance=_provenance("dowty"),
-    )
-    bundle = ProtoRoleBundle(proto_agent_entailments=(entailment,))
-
-    assert proto_agent_weight(bundle) == value
-    with pytest.raises(TypeError):
-        GradedEntailment(property=ProtoPatientProperty.CAUSALLY_AFFECTED, value=value)  # type: ignore[call-arg]
-
-
-@pytest.mark.parametrize("bad_value", [-0.01, 1.01])
-def test_proto_role_entailment_value_bounds_are_enforced(bad_value: float) -> None:
-    with pytest.raises(ValueError, match=r"\[0, 1\]"):
-        GradedEntailment(
-            property=ProtoPatientProperty.CAUSALLY_AFFECTED,
-            value=bad_value,
-            provenance=_provenance("dowty"),
-        )
-
-
-def test_dowty_argument_selection_prefers_highest_proto_agent_weight() -> None:
-    observer = ProtoRoleBundle(
-        proto_agent_entailments=(
-            GradedEntailment(
-                property=ProtoAgentProperty.SENTIENCE,
-                value=0.7,
-                provenance=_provenance("dowty"),
-            ),
-            GradedEntailment(
-                property=ProtoAgentProperty.VOLITION,
-                value=0.2,
-                provenance=_provenance("dowty"),
-            ),
-        )
-    )
-    observed = ProtoRoleBundle(
-        proto_patient_entailments=(
-            GradedEntailment(
-                property=ProtoPatientProperty.CAUSALLY_AFFECTED,
-                value=0.8,
-                provenance=_provenance("dowty"),
-            ),
-        )
-    )
-
-    assert (
-        predicted_subject_role({"observer": observer, "observed": observed})
-        == "observer"
-    )
-
-
 # --- description kinds + sense semantic content -----------------------------
 
 
@@ -258,104 +189,20 @@ def test_lexical_sense_carries_semantic_structure() -> None:
     assert sense.role_bundles == {"instrument": bundle}
 
 
-def test_description_kind_slot_bindings_enforce_type_constraints() -> None:
-    kind = DescriptionKind(
-        name="Measurement",
-        reference=_ref("tag:propstore:test:description-kind/measurement"),
-        slots=(
-            ParticipantSlot(
-                name="instrument",
-                type_constraint=_ref("tag:propstore:test:type/instrument"),
-            ),
-        ),
-    )
-    valid = SlotBinding(
-        slot="instrument",
-        value=_ref("tag:propstore:test:instrument/caliper"),
-        value_type=_ref("tag:propstore:test:type/instrument"),
-        provenance=_provenance("measurement"),
-    )
-    invalid = SlotBinding(
-        slot="instrument",
-        value=_ref("tag:propstore:test:person/alice"),
-        value_type=_ref("tag:propstore:test:type/person"),
-        provenance=_provenance("measurement"),
-    )
-
-    assert validate_slot_bindings(kind, (valid,)).ok
-    assert not validate_slot_bindings(kind, (invalid,)).ok
-
-
 # --- coreference: an argument, not a fact; clusters depend on render policy --
-
-
-def test_coreference_between_description_claims_is_an_argument_not_a_fact() -> None:
-    kind = DescriptionKind(
-        name="Observation",
-        reference=_ref("tag:propstore:test:description-kind/observation"),
-        slots=(),
-    )
-    first = DescriptionClaim(
-        claim_id="ps:claim:first",
-        kind=kind,
-        bindings=(),
-        provenance=_provenance("observation"),
-    )
-    second = DescriptionClaim(
-        claim_id="ps:claim:second",
-        kind=kind,
-        bindings=(),
-        provenance=_provenance("observation"),
-    )
-
-    argument = coreference_argument(
-        first,
-        second,
-        argument_id="arg:merge:first-second",
-        provenance=_provenance("merge-hypothesis"),
-    )
-
-    assert argument.description_claim_ids == ("ps:claim:first", "ps:claim:second")
-    assert argument.supports == ("ps:claim:first", "ps:claim:second")
 
 
 def test_coreference_query_is_dung_argumentation_with_policy_dependent_clusters() -> (
     None
 ):
-    kind = DescriptionKind(
-        name="Observation",
-        reference=_ref("tag:propstore:test:description-kind/observation"),
-        slots=(),
-    )
-    first = DescriptionClaim(
-        claim_id="ps:claim:first",
-        kind=kind,
-        bindings=(),
-        provenance=_provenance("observation"),
-    )
-    second = DescriptionClaim(
-        claim_id="ps:claim:second",
-        kind=kind,
-        bindings=(),
-        provenance=_provenance("observation"),
-    )
-    rival = DescriptionClaim(
-        claim_id="ps:claim:rival",
-        kind=kind,
-        bindings=(),
-        provenance=_provenance("observation"),
-    )
-    first_second = coreference_argument(
-        first,
-        second,
-        argument_id="arg:first-second",
-        provenance=_provenance("merge-hypothesis"),
-    )
-    first_rival = coreference_argument(
-        first,
-        rival,
-        argument_id="arg:first-rival",
-        provenance=_provenance("merge-hypothesis"),
+    first_second, first_rival = (
+        CoreferenceMergeArgument(
+            argument_id=f"arg:first-{other}",
+            description_claim_ids=("ps:claim:first", f"ps:claim:{other}"),
+            supports=("ps:claim:first", f"ps:claim:{other}"),
+            provenance=_provenance("merge-hypothesis"),
+        )
+        for other in ("second", "rival")
     )
 
     query = coreference_query(
@@ -848,34 +695,3 @@ def test_happens_before_edge_rejects_self_loop() -> None:
 
 
 # --- causal transitivity is account-sensitive -------------------------------
-
-
-def test_causal_connection_transitivity_is_account_sensitive() -> None:
-    stated_one = CausalConnectionAssertion(
-        cause_description_id="a",
-        effect_description_id="b",
-        account=CausalAccount.STATED,
-        provenance=_provenance("causal"),
-    )
-    stated_two = CausalConnectionAssertion(
-        cause_description_id="b",
-        effect_description_id="c",
-        account=CausalAccount.STATED,
-        provenance=_provenance("causal"),
-    )
-    mechanistic_two = CausalConnectionAssertion(
-        cause_description_id="b",
-        effect_description_id="c",
-        account=CausalAccount.MECHANISTIC,
-        provenance=_provenance("causal"),
-    )
-    mechanistic_one = CausalConnectionAssertion(
-        cause_description_id="a",
-        effect_description_id="b",
-        account=CausalAccount.MECHANISTIC,
-        provenance=_provenance("causal"),
-    )
-
-    assert not causal_transitivity_allowed(stated_one, stated_two)
-    assert not causal_transitivity_allowed(stated_one, mechanistic_two)
-    assert causal_transitivity_allowed(mechanistic_one, mechanistic_two)

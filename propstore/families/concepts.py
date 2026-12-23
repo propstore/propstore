@@ -34,10 +34,11 @@ from __future__ import annotations
 from enum import Enum
 from typing import Annotated
 
+from description_kinds import OntologyReference
 from quire.charter_class import CharterDoc, charter, charter_field
 from quire.references import ForeignKeySpec
 
-from propstore.core.lemon import LexicalEntry, OntologyReference
+from propstore.core.lemon import LexicalEntry
 from propstore.families import SEMANTIC_FOREIGN_KEY_CONTRACT_VERSION
 
 

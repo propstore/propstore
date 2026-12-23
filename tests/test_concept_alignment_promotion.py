@@ -5,13 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from description_kinds import OntologyReference
 
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.alignment import AlignmentArgument, ConceptAlignmentRef
 from propstore.families.identity.concepts import derive_concept_artifact_id
 from propstore.repository import Repository

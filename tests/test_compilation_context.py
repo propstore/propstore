@@ -8,17 +8,13 @@ the claim index.
 from __future__ import annotations
 
 from condition_ir import KindType
+from description_kinds import OntologyReference
 
 from propstore.compiler.context import (
     build_compilation_context,
     build_compiler_claim_index,
 )
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim
 from propstore.families.concepts import Concept
 from propstore.families.concepts_passes import (

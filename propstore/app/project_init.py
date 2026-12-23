@@ -21,21 +21,23 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import msgspec
-from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
-
-from propstore.core.lemon import (
+from description_kinds import (
     DescriptionKind,
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
+    GradedEntailment,
     OntologyReference,
     ParticipantSlot,
     ProtoRoleBundle,
+)
+from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
+
+from propstore.core.lemon import (
+    LexicalEntry,
+    LexicalForm,
+    LexicalSense,
     QualiaReference,
     QualiaStructure,
     TypeConstraint,
 )
-from propstore.core.lemon.proto_roles import GradedEntailment
 from propstore.dimensions import UnitConversion
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition, KindType

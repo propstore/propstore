@@ -16,11 +16,12 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Protocol
 
+from description_kinds import OntologyReference
 from quire.sqlalchemy_schema import SqlAlchemySchema
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
 
-from propstore.core.lemon import LexicalEntry, OntologyReference
+from propstore.core.lemon import LexicalEntry
 from propstore.families.concepts import Concept, ConceptStatus
 from propstore.world.types import RenderPolicy
 

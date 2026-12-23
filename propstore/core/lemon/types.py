@@ -24,13 +24,16 @@ entry *is* (PLAN.md §12.4).
 from __future__ import annotations
 
 import msgspec
+from description_kinds import (
+    DescriptionKind,
+    OntologyReference,
+    ProtoRoleBundle,
+    require_text,
+)
 from provenance_record import Provenance
 
-from propstore.core.lemon.description_kinds import DescriptionKind
-from propstore.core.lemon.forms import LexicalForm, fold_text, require_text
-from propstore.core.lemon.proto_roles import ProtoRoleBundle
+from propstore.core.lemon.forms import LexicalForm, fold_text
 from propstore.core.lemon.qualia import QualiaStructure
-from propstore.core.lemon.references import OntologyReference
 
 
 class LexicalSense(msgspec.Struct, frozen=True, forbid_unknown_fields=True):

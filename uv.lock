@@ -503,6 +503,17 @@ toml = [
 ]
 
 [[package]]
+name = "description-kinds"
+version = "0.1.0"
+source = { git = "https://github.com/propstore/description-kinds?rev=35420c1bbe92c2bd7ab8768dd25e3db96fc3340d#35420c1bbe92c2bd7ab8768dd25e3db96fc3340d" }
+dependencies = [
+    { name = "msgspec" },
+    { name = "provenance-record" },
+    { name = "quire" },
+    { name = "same-as" },
+]
+
+[[package]]
 name = "distro"
 version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1831,6 +1842,7 @@ dependencies = [
     { name = "cel-parser" },
     { name = "click" },
     { name = "condition-ir" },
+    { name = "description-kinds" },
     { name = "doxa" },
     { name = "dulwich" },
     { name = "eq-equiv" },
@@ -1890,6 +1902,7 @@ requires-dist = [
     { name = "cel-parser", git = "https://github.com/ctoth/cel-parser.git?rev=96fc4808ef78257ea03549e6298629a9583865c8" },
     { name = "click", specifier = ">=8.3.3" },
     { name = "condition-ir", git = "https://github.com/ctoth/condition-ir.git?rev=f24c42122e8a9ad39073db4801be78053d0ad55f" },
+    { name = "description-kinds", git = "https://github.com/propstore/description-kinds?rev=35420c1bbe92c2bd7ab8768dd25e3db96fc3340d" },
     { name = "doxa", git = "https://github.com/propstore/doxa.git?rev=ef12c894a6760d9dd86ebcd2c45da679c8928059" },
     { name = "dulwich", specifier = ">=1.1.0" },
     { name = "eq-equiv", git = "https://github.com/ctoth/eq-equiv?rev=9ea5dae4eac7f21cc288c841dcaafc5a1ad199d6" },
@@ -1910,7 +1923,7 @@ requires-dist = [
     { name = "quire", git = "https://github.com/propstore/quire?rev=619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" },
     { name = "rfc8785", specifier = ">=0.1.4" },
     { name = "rich", specifier = ">=13.7" },
-    { name = "same-as", git = "https://github.com/propstore/same-as?rev=dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc" },
+    { name = "same-as", git = "https://github.com/propstore/same-as?rev=72a8746ed1d502a1a569113fc3f513dea181c730" },
     { name = "sqlalchemy", specifier = ">=2.0" },
     { name = "sqlalchemy-fts5", git = "https://github.com/ctoth/sqlalchemy-fts5?rev=ac6d05968f2f3bcf61c20a09efa41de4a605560d" },
     { name = "sqlite-vec", marker = "extra == 'embeddings'", specifier = ">=0.1" },
@@ -2562,8 +2575,8 @@ wheels = [
 
 [[package]]
 name = "same-as"
-version = "0.1.0"
-source = { git = "https://github.com/propstore/same-as?rev=dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc#dcdbc4bb65b2b2ca0bc97ee249d7935361ebdacc" }
+version = "0.2.0"
+source = { git = "https://github.com/propstore/same-as?rev=72a8746ed1d502a1a569113fc3f513dea181c730#72a8746ed1d502a1a569113fc3f513dea181c730" }
 dependencies = [
     { name = "doxa" },
     { name = "msgspec" },

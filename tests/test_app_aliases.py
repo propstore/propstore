@@ -10,13 +10,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from description_kinds import OntologyReference
+
 from propstore.app.aliases import AliasExportEntry, export_concept_aliases
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.concepts import Concept
 from propstore.repository import Repository
 from propstore.world import WorldQuery
