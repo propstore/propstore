@@ -30,7 +30,7 @@ class ContextReference(
         context_id = to_context_id(self.id.strip())
         if str(context_id) == "":
             raise ValueError("context id must be non-empty")
-        object.__setattr__(self, "id", context_id)
+        msgspec.structs.force_setattr(self, "id", context_id)
 
     def identity_payload(self) -> tuple[str, str]:
         return ("context", str(self.id))
@@ -54,8 +54,8 @@ class ConditionRef(msgspec.Struct, frozen=True, forbid_unknown_fields=True, orde
         fingerprint = str(self.registry_fingerprint).strip()
         if fingerprint == "":
             raise ValueError("condition registry fingerprint must be non-empty")
-        object.__setattr__(self, "id", ref_id)
-        object.__setattr__(self, "registry_fingerprint", fingerprint)
+        msgspec.structs.force_setattr(self, "id", ref_id)
+        msgspec.structs.force_setattr(self, "registry_fingerprint", fingerprint)
 
     @classmethod
     def unconditional(cls) -> ConditionRef:
@@ -84,7 +84,7 @@ class ProvenanceGraphRef(
         graph_name = to_provenance_graph_id(self.graph_name.strip())
         if not str(graph_name).startswith(_GRAPH_NAME_PREFIXES):
             raise ValueError("provenance graph reference must be a URI")
-        object.__setattr__(self, "graph_name", graph_name)
+        msgspec.structs.force_setattr(self, "graph_name", graph_name)
 
     def identity_payload(self) -> tuple[str, str]:
         return ("provenance_graph", str(self.graph_name))

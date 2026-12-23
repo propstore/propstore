@@ -13,7 +13,7 @@ hypotheses; the render decides (CLAUDE.md non-commitment).
 This is the consumer that crosses the argumentation boundary: it imports the
 ``argumentation`` package and calls its extension functions directly, on the
 argument ids carried by the merge arguments. The merge-argument DATA itself lives
-in :mod:`propstore.core.lemon.description_kinds`, which imports no engine.
+in :mod:`propstore.core.lemon.merge_arguments`, which imports no engine.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from argumentation.core.dung import (
     preferred_extensions,
 )
 
-from propstore.core.lemon.description_kinds import (
+from propstore.core.lemon.merge_arguments import (
     CoreferenceMergeArgument,
     DescriptionKindMergeProtocol,
 )

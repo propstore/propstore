@@ -17,15 +17,11 @@ from pathlib import Path
 
 import pytest
 from condition_ir import KindType
+from description_kinds import OntologyReference
 
 from propstore.compiler.errors import CompilerWorkflowError
 from propstore.compiler.workflows import build_repository, validate_repository
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim, ClaimType
 from propstore.families.concepts import Concept
 from propstore.families.contexts import Context

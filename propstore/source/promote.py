@@ -32,16 +32,12 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import msgspec
+from description_kinds import OntologyReference
 from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from provenance_record.notes import write_provenance_note
 from quire.references import FamilyReferenceIndex
 
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim
 from propstore.families.concepts import Concept, ConceptStatus
 from propstore.families.diagnostics import BuildDiagnostic

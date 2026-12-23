@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import pytest
+from description_kinds import OntologyReference
 from doxa import Opinion
 
-from propstore.core.lemon import OntologyReference
 from propstore.families.alignment import AlignmentArgument
 from propstore.source.alignment import (
     build_alignment_artifact,

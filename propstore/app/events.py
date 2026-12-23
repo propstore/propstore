@@ -35,7 +35,7 @@ from provenance_record import Provenance
 from quire.sqlalchemy_store import readonly_session
 
 from propstore.core.lemon.coreference import coreference_query
-from propstore.core.lemon.description_kinds import CoreferenceMergeArgument
+from propstore.core.lemon.merge_arguments import CoreferenceMergeArgument
 from propstore.core.reasoning import ArgumentationSemantics
 from propstore.core.render_policy import RenderPolicy
 from propstore.families.coreference import (

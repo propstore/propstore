@@ -146,7 +146,7 @@ class EpistemicSnapshot(
             raise ValueError("snapshot v3 requires retained continuation evidence")
         computed = _stable_hash(self._hash_payload())
         if not self.content_hash:
-            object.__setattr__(self, "content_hash", computed)
+            msgspec.structs.force_setattr(self, "content_hash", computed)
         elif str(self.content_hash) != computed:
             raise ValueError("epistemic snapshot content_hash does not match payload")
 
@@ -247,13 +247,13 @@ class TransitionOperation(
     target_atom_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "name", str(self.name))
-        object.__setattr__(
+        msgspec.structs.force_setattr(self, "name", str(self.name))
+        msgspec.structs.force_setattr(
             self,
             "input_atom_id",
             None if self.input_atom_id is None else str(self.input_atom_id),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "target_atom_ids", tuple(str(item) for item in self.target_atom_ids)
         )
 
@@ -289,23 +289,25 @@ class TransitionJournalEntry(
             raise ValueError(
                 f"unsupported transition journal version: {self.schema_version}"
             )
-        object.__setattr__(self, "policy_id", str(self.policy_id))
-        object.__setattr__(self, "operator", _journal_operator(self.operator))
-        object.__setattr__(
+        msgspec.structs.force_setattr(self, "policy_id", str(self.policy_id))
+        msgspec.structs.force_setattr(
+            self, "operator", _journal_operator(self.operator)
+        )
+        msgspec.structs.force_setattr(
             self,
             "version_policy_snapshot",
             _version_policy_snapshot(self.version_policy_snapshot),
         )
         canonical_json_bytes(json_ready(self.operator_input))
         canonical_json_bytes(json_ready(self.version_policy_snapshot))
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "explanation",
             {str(atom_id): detail for atom_id, detail in self.explanation.items()},
         )
         computed = _stable_hash(self._hash_payload())
         if not self.content_hash:
-            object.__setattr__(self, "content_hash", computed)
+            msgspec.structs.force_setattr(self, "content_hash", computed)
         elif str(self.content_hash) != computed:
             raise ValueError(
                 "transition journal entry content_hash does not match payload"
@@ -432,7 +434,7 @@ class TransitionJournal(
             raise ValueError(
                 f"unsupported transition journal version: {self.schema_version}"
             )
-        object.__setattr__(self, "entries", tuple(self.entries))
+        msgspec.structs.force_setattr(self, "entries", tuple(self.entries))
 
     def migrate(self) -> TransitionJournal:
         """Replay a complete historical journal into a new, current journal.

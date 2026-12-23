@@ -52,10 +52,10 @@ class EvaluationScenario(
             raise ValueError(
                 f"unsupported evaluation scenario version: {self.schema_version}"
             )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "falsification_ids", tuple(sorted(self.falsification_ids))
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "trace_records",
             tuple(sorted(self.trace_records, key=lambda item: item.content_hash)),
@@ -82,10 +82,10 @@ class ScenarioEvaluation(
             raise ValueError(
                 f"unsupported scenario evaluation version: {self.schema_version}"
             )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "falsification_ids", tuple(sorted(self.falsification_ids))
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "trace_records",
             tuple(sorted(self.trace_records, key=lambda item: item.content_hash)),
@@ -125,7 +125,7 @@ class OperatorFamilySummary(
             raise ValueError(
                 f"unsupported operator summary version: {self.schema_version}"
             )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "replay_result_hashes", tuple(sorted(self.replay_result_hashes))
         )
 
@@ -146,12 +146,12 @@ class ObservatoryReport(
             raise ValueError(
                 f"unsupported observatory report version: {self.schema_version}"
             )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "scenario_results",
             tuple(sorted(self.scenario_results, key=lambda item: item.scenario_id)),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "operator_summaries",
             tuple(

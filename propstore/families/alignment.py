@@ -13,11 +13,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Annotated
 
 import msgspec
+from description_kinds import OntologyReference
 from quire.artifacts import BranchPlacement, FlatYamlPlacement
 from quire.charter_class import CharterDoc, charter, charter_field
 from quire.refs import single_field_ref_type
 
-from propstore.core.lemon import LexicalEntry, OntologyReference
+from propstore.core.lemon import LexicalEntry
 
 CONCEPT_ALIGNMENT_BRANCH = BranchPlacement(
     policy="fixed", fixed_branch="proposal/concepts"

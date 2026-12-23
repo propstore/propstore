@@ -15,15 +15,11 @@ from condition_ir import (
     check_cel_expression,
     check_condition_ir,
 )
+from description_kinds import OntologyReference
 
 from propstore.compiler.context import build_compilation_context
 from propstore.compiler.ir import ClaimCheckedBundle
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim, ClaimType
 from propstore.families.claims_passes import ClaimFiles, LoadedClaim, run_claim_pipeline
 from propstore.families.concepts import Concept

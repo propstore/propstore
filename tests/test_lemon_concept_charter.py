@@ -10,21 +10,23 @@ content intact, while a flat pre-lemon shape is rejected at the document boundar
 from __future__ import annotations
 
 import pytest
+from description_kinds import (
+    DescriptionKind,
+    GradedEntailment,
+    OntologyReference,
+    ParticipantSlot,
+    ProtoAgentProperty,
+    ProtoRoleBundle,
+)
 from provenance_record import Provenance, ProvenanceStatus, ProvenanceWitness
 from quire.documents import DocumentSchemaError
 from quire.sqlalchemy_store import readonly_session
 from sqlalchemy import select
 
 from propstore.core.lemon import (
-    DescriptionKind,
-    GradedEntailment,
     LexicalEntry,
     LexicalForm,
     LexicalSense,
-    OntologyReference,
-    ParticipantSlot,
-    ProtoAgentProperty,
-    ProtoRoleBundle,
     QualiaReference,
     QualiaStructure,
     TypeConstraint,

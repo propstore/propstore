@@ -3,13 +3,9 @@
 from collections.abc import Iterable
 
 from condition_ir import KindType
+from description_kinds import OntologyReference
 
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition
 from propstore.repository import Repository

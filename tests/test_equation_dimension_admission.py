@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 from condition_ir import KindType
+from description_kinds import OntologyReference
 from provenance_record import Provenance, ProvenanceStatus
 from provenance_record.notes import read_provenance_note, write_provenance_note
 
@@ -12,12 +13,7 @@ from propstore.compiler.workflows import (
     compile_repository_checked_bundle,
     validate_repository,
 )
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim, ClaimType, ClaimVariable
 from propstore.families.concepts import Concept
 from propstore.families.forms import FormDefinition

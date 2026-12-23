@@ -22,31 +22,27 @@ explicit `CoercedReference` with a role path and composed provenance, so type
 coercion is inspectable rather than an implicit rewrite. `purposive_chain`
 recovers TELIC chains such as X affords Y and Y affords Z.
 
-## Dowty Proto-Roles
+## Dowty Proto-Roles And Description-Kinds
 
-`propstore.core.lemon.proto_roles` implements graded, provenance-bearing
-entailments for proto-agent and proto-patient properties. Entailment values are
-bounded to `[0, 1]`; missing provenance is a construction error. The
-`predicted_subject_role` helper implements the first executable version of
-Dowty's Argument Selection Principle: among named roles, the highest
-proto-agent weight predicts subject position, while ties remain undecided.
+`DescriptionKind`, `ParticipantSlot`, `ProtoRoleBundle`, `GradedEntailment` and
+`OntologyReference` come from the
+[description-kinds](https://github.com/propstore/description-kinds) package.
+A slot's proto-role entailments are bounded to `[0, 1]`, and missing provenance
+is a construction error. Project initialization builds the shipped kinds from
+`_resources/concepts/phase3_seed.yaml`, and `Concept` stores them on a sense.
 
-## Description-Kinds
+Propstore does not bind claims to a kind's slots. The package's `Description`
+does that for other users; in propstore a claim stays the only semantic claim.
 
-`propstore.core.lemon.description_kinds` defines participant slots, slot
-bindings, description claims, Dung-backed coreference queries, and
-account-sensitive causal connection assertions.
+## Coreference
 
-Description-kind slot bindings carry both a value and a value type. Validation
-checks the value type against the slot's `OntologyReference` constraint.
+`propstore.core.lemon.merge_arguments` holds merge hypotheses and
+`propstore.core.lemon.coreference` resolves them.
 Coreference is represented as merge hypotheses inside `CoreferenceQuery`, not
 as a stored identity fact. The query exposes a `dung.ArgumentationFramework`;
-cluster results are computed under a requested Dung semantics, so grounded
-semantics can withhold a cluster while preferred/stable semantics surface rival
-clusters without changing the stored merge hypotheses. Causal transitivity is
-explicitly account-sensitive: the current implementation does not infer
-transitivity for merely `stated` causal links and does not merge different
-causal accounts.
+cluster results are computed under a requested Dung semantics, `grounded` or
+`preferred`, so grounded semantics can withhold a cluster while preferred
+semantics surfaces rival clusters without changing the stored merge hypotheses.
 
 ## Temporal Anchoring
 
@@ -81,9 +77,8 @@ Pustejovsky qualia, description-kind structure, and Dowty role entailments.
 
 ## Tests
 
-The first Phase 3 slice is guarded by
-`tests/test_lemon_phase3_semantics.py`, including Hypothesis properties for
-qualia coercion soundness, TELIC chain recovery, graded entailment bounds, and
-Dowty-style argument selection. The same file now also guards Dung-backed
-coreference, account-sensitive causal transitivity, and Allen/TIMEPOINT
-description-temporal reduction.
+`tests/test_lemon_semantics.py` covers qualia coercion, TELIC chain recovery,
+Dung-backed coreference and Allen/TIMEPOINT description-temporal reduction,
+including Hypothesis properties. `tests/test_proto_role_grades.py` covers slot
+grades through the stored `Concept`. Slot, grade and description rules are
+tested in the description-kinds package.

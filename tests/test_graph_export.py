@@ -14,10 +14,10 @@ from pathlib import Path
 
 import pytest
 from condition_ir import KindType
+from description_kinds import OntologyReference
 
 from propstore.core.lemon import LexicalEntry
 from propstore.core.lemon.forms import LexicalForm
-from propstore.core.lemon.references import OntologyReference
 from propstore.core.lemon.types import LexicalSense
 from propstore.families.claims import Claim, ClaimType, ClaimVariable
 from propstore.families.concepts import Concept

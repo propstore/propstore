@@ -8,8 +8,7 @@ The temporal layer has two composed pieces:
    It is a claim-shaped piece of evidence, never a global fact; ordering across
    incommensurable clocks exists only insofar as such evidence supplies it.
    Every edge declares its :class:`HappensBeforeAccount`; transitive chaining is
-   licensed only by mechanism-backed accounts (mirroring
-   ``causal_transitivity_allowed`` in :mod:`description_kinds`) — a merely STATED
+   licensed only by mechanism-backed accounts — a merely STATED
    order never composes, because chaining two tellings would assert an order
    neither teller committed to. Concurrency (provably no invariant order) is a
    first-class verdict distinct from ignorance (insufficient evidence), and the
@@ -162,9 +161,7 @@ class DescriptionTemporalAnchor(
 class HappensBeforeAccount(StrEnum):
     """The kind of evidence a happens-before posit rests on.
 
-    Mirrors :class:`CausalAccount`'s composition discipline
-    (``causal_transitivity_allowed`` in :mod:`description_kinds`): transitive
-    chaining is licensed only by mechanism-backed accounts. ``MESSAGE`` (a
+    Transitive chaining is licensed only by mechanism-backed accounts. ``MESSAGE`` (a
     send/receive pair) and ``SYNCHRONIZATION`` (an explicit cross-frame sync
     point) compose — they are Lamport's actual relation. ``STATED`` (a telling,
     "X then Y") orders exactly its own endpoints and NEVER participates in a

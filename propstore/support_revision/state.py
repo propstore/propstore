@@ -65,7 +65,7 @@ class AssertionAtom(
         expected_atom_id = str(self.assertion.assertion_id)
         if self.atom_id != expected_atom_id:
             raise ValueError("assertion atom id does not match situated assertion")
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "source_support",
             tuple(
@@ -113,12 +113,12 @@ class RevisionScope(
     merge_parent_commits: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "context_id",
             None if self.context_id is None else to_context_id(self.context_id),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "merge_parent_commits", tuple(self.merge_parent_commits)
         )
 
@@ -137,9 +137,9 @@ class BeliefBase(
     )
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "atoms", tuple(self.atoms))
-        object.__setattr__(self, "assumptions", tuple(self.assumptions))
-        object.__setattr__(
+        msgspec.structs.force_setattr(self, "atoms", tuple(self.atoms))
+        msgspec.structs.force_setattr(self, "assumptions", tuple(self.assumptions))
+        msgspec.structs.force_setattr(
             self,
             "support_sets",
             {
@@ -149,7 +149,7 @@ class BeliefBase(
                 for atom_id, support_sets in self.support_sets.items()
             },
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "essential_support",
             {
@@ -178,17 +178,17 @@ class FormalRevisionDecisionReport(
     ranking_provenance: RankingProvenance | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "input_formula_ids",
             tuple(str(item) for item in self.input_formula_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "accepted_formula_ids",
             tuple(str(item) for item in self.accepted_formula_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "rejected_formula_ids",
             tuple(str(item) for item in self.rejected_formula_ids),
@@ -209,25 +209,25 @@ class SupportRevisionRealization(
     replay_status: str | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "accepted_atom_ids",
             tuple(str(atom_id) for atom_id in self.accepted_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "rejected_atom_ids",
             tuple(str(atom_id) for atom_id in self.rejected_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "incision_set", tuple(str(atom_id) for atom_id in self.incision_set)
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "source_claim_ids",
             tuple(str(claim_id) for claim_id in self.source_claim_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "reasons",
             {str(atom_id): detail for atom_id, detail in self.reasons.items()},
@@ -292,14 +292,14 @@ class RevisionEvent(
     realization_failure: str | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "operation", str(self.operation))
-        object.__setattr__(self, "pre_state_hash", str(self.pre_state_hash))
-        object.__setattr__(
+        msgspec.structs.force_setattr(self, "operation", str(self.operation))
+        msgspec.structs.force_setattr(self, "pre_state_hash", str(self.pre_state_hash))
+        msgspec.structs.force_setattr(
             self,
             "target_atom_ids",
             tuple(str(atom_id) for atom_id in self.target_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "policy_snapshot",
             {str(key): str(value) for key, value in self.policy_snapshot.items()},
@@ -376,25 +376,25 @@ class RevisionEpisode(
     event: RevisionEvent | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "target_atom_ids",
             tuple(str(atom_id) for atom_id in self.target_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "accepted_atom_ids",
             tuple(str(atom_id) for atom_id in self.accepted_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "rejected_atom_ids",
             tuple(str(atom_id) for atom_id in self.rejected_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "incision_set", tuple(str(atom_id) for atom_id in self.incision_set)
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "explanation",
             {str(atom_id): detail for atom_id, detail in self.explanation.items()},
@@ -432,23 +432,25 @@ class EpistemicState(
                 "continuation inventory and initial seed must occur together"
             )
         if self.initial_atom_ids is not None:
-            object.__setattr__(self, "initial_atom_ids", tuple(self.initial_atom_ids))
-        object.__setattr__(
+            msgspec.structs.force_setattr(
+                self, "initial_atom_ids", tuple(self.initial_atom_ids)
+            )
+        msgspec.structs.force_setattr(
             self,
             "accepted_atom_ids",
             tuple(str(atom_id) for atom_id in self.accepted_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "ranked_atom_ids",
             tuple(str(atom_id) for atom_id in self.ranked_atom_ids),
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "ranking",
             {str(atom_id): int(rank) for atom_id, rank in self.ranking.items()},
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "entrenchment_reasons",
             {
@@ -456,7 +458,7 @@ class EpistemicState(
                 for atom_id, reason in self.entrenchment_reasons.items()
             },
         )
-        object.__setattr__(self, "history", tuple(self.history))
+        msgspec.structs.force_setattr(self, "history", tuple(self.history))
 
     def continuation_seed(self) -> tuple[BeliefBase, tuple[str, ...]]:
         """Return retained evidence, never infer a lost preorder from accepted atoms."""

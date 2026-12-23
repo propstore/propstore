@@ -13,6 +13,7 @@ from condition_ir import (
     checked_condition_set,
     checked_condition_set_to_json,
 )
+from description_kinds import OntologyReference
 
 from propstore.aspic_bridge.projection import build_aspic_projection
 from propstore.conflict_detector.models import ConflictClass
@@ -20,12 +21,7 @@ from propstore.core.environment import Environment
 from propstore.core.graph_types import CompiledWorldGraph
 from propstore.core.id_types import to_claim_id
 from propstore.core.labels import environment_context_ids
-from propstore.core.lemon import (
-    LexicalEntry,
-    LexicalForm,
-    LexicalSense,
-    OntologyReference,
-)
+from propstore.core.lemon import LexicalEntry, LexicalForm, LexicalSense
 from propstore.families.claims import Claim, ClaimType, ClaimVariable
 from propstore.families.concepts import Concept
 from propstore.families.contexts import Context, LiftingRule

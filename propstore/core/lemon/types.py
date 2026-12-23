@@ -24,13 +24,16 @@ entry *is* (PLAN.md §12.4).
 from __future__ import annotations
 
 import msgspec
+from description_kinds import (
+    DescriptionKind,
+    OntologyReference,
+    ProtoRoleBundle,
+    require_text,
+)
 from provenance_record import Provenance
 
-from propstore.core.lemon.description_kinds import DescriptionKind
-from propstore.core.lemon.forms import LexicalForm, fold_text, require_text
-from propstore.core.lemon.proto_roles import ProtoRoleBundle
+from propstore.core.lemon.forms import LexicalForm, fold_text
 from propstore.core.lemon.qualia import QualiaStructure
-from propstore.core.lemon.references import OntologyReference
 
 
 class LexicalSense(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
@@ -45,7 +48,9 @@ class LexicalSense(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
 
     def __post_init__(self) -> None:
         if self.usage is not None:
-            object.__setattr__(self, "usage", require_text(self.usage, "usage"))
+            msgspec.structs.force_setattr(
+                self, "usage", require_text(self.usage, "usage")
+            )
         if self.role_bundles is not None:
             for role_name in self.role_bundles:
                 require_text(role_name, "role_bundles key")
@@ -61,13 +66,13 @@ class LexicalEntry(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
     physical_dimension_form: str | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "identifier", require_text(self.identifier, "identifier")
         )
         if not self.senses:
             raise ValueError("LexicalEntry requires at least one lexical sense")
         if self.physical_dimension_form is not None:
-            object.__setattr__(
+            msgspec.structs.force_setattr(
                 self,
                 "physical_dimension_form",
                 require_text(self.physical_dimension_form, "physical_dimension_form"),

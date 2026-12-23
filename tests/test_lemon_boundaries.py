@@ -1,9 +1,9 @@
-"""Architecture boundary: description-kind DATA must not depend on the
+"""Architecture boundary: merge-argument DATA must not depend on the
 argumentation engine; the render-time coreference consumer is where the boundary
 is crossed.
 
-Coreference is resolved by Dung argumentation, but the description-claim / merge
--argument DATA layer must stay engine-free so storage never depends on a
+Coreference is resolved by Dung argumentation, but the merge-argument
+DATA layer must stay engine-free so storage never depends on a
 reasoning surface. The crossing happens only in the dedicated render-time
 ``coreference`` module, which imports the ``argumentation`` package directly (a
 call across the boundary, not an adapter).
@@ -15,7 +15,7 @@ import ast
 from pathlib import Path
 
 import propstore.core.lemon.coreference as coreference_module
-import propstore.core.lemon.description_kinds as description_kinds_module
+import propstore.core.lemon.merge_arguments as merge_arguments_module
 
 
 def _imported_roots(module_path: Path) -> set[str]:
@@ -29,8 +29,8 @@ def _imported_roots(module_path: Path) -> set[str]:
     return roots
 
 
-def test_description_kinds_does_not_import_argumentation() -> None:
-    path = Path(description_kinds_module.__file__)
+def test_merge_arguments_do_not_import_argumentation() -> None:
+    path = Path(merge_arguments_module.__file__)
     assert "argumentation" not in _imported_roots(path)
 
 

@@ -10,6 +10,7 @@ forms/dimensions layer is Phase 2b.
 from __future__ import annotations
 
 import pytest
+from description_kinds import OntologyReference
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -17,7 +18,6 @@ from propstore.core.lemon import (
     LexicalEntry,
     LexicalForm,
     LexicalSense,
-    OntologyReference,
     lexical_entry_identity_key,
     lexical_form_identity_key,
 )
