@@ -23,4 +23,4 @@ Plan: "Build all of it", the propstore part
 
 ## Next step
 Q's word to merge propstore#390. The econtop part is on branch `world-lesson` (notes: agent-notes/description-kinds.md there):
-`described.py`, passages in things.json and the store record are written; wiring, tests, the live run and its PR follow.
+built, tested, run live, and open as econtop#45.
