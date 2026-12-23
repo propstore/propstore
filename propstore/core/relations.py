@@ -74,7 +74,7 @@ class RelationConceptRef(
         concept_id = to_concept_id(self.concept_id)
         if str(concept_id) == "":
             raise ValueError("relation concept id must be non-empty")
-        object.__setattr__(self, "concept_id", concept_id)
+        msgspec.structs.force_setattr(self, "concept_id", concept_id)
         if self.lexical_sense_id == "":
             raise ValueError("lexical sense id must be non-empty when provided")
         if self.description_kind_id == "":
@@ -96,7 +96,7 @@ class RoleBinding(msgspec.Struct, frozen=True, forbid_unknown_fields=True, order
         role = self.role.strip()
         if role == "":
             raise ValueError("role name must be non-empty")
-        object.__setattr__(self, "role", role)
+        msgspec.structs.force_setattr(self, "role", role)
 
     def identity_payload(self) -> tuple[str, str]:
         return (self.role, str(self.value))
@@ -113,7 +113,7 @@ class RoleBindingSet(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
         duplicated = _duplicated(role_names)
         if duplicated:
             raise ValueError(f"duplicate role binding: {duplicated}")
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "bindings",
             tuple(sorted(bindings, key=lambda binding: binding.role)),

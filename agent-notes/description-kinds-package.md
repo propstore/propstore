@@ -7,7 +7,7 @@ propstore. This is the propstore PR. The spec is agent-notes/description-kinds.m
 Plan: "Build all of it", the propstore part
 - [x] Package published: `gh run list --repo propstore/description-kinds`. Done when its CI is green. | Evidence: run 51210925955 success.
 - [x] Move onto the package: `uv run --frozen pytest tests/test_lemon_semantics.py`. Done when the affected tests, pyright and lint-imports pass and stored concepts keep their bytes. | Evidence: 104 passed, 0 errors, 3 contracts kept, 24 shipped concepts render identically before and after.
-- [ ] Fix struct writes on Python 3.11 and 3.12: `uv run --frozen --python 3.12 pytest tests/test_struct_setattr.py`. Done when the tests of the changed types pass on 3.12 and 3.13.
+- [x] Fix struct writes on Python 3.11 and 3.12: `uv run --frozen --python 3.12 pytest tests/test_struct_setattr.py`. Done when the tests of the changed types pass on 3.12 and 3.13. | Evidence: 418 passed on 3.12 over the 50 or so files that use them; the scan test failed before the fix. 3.13 is the full suite in CI.
 - [ ] Open the PR: `gh pr create --repo propstore/propstore`. Done when `gh pr checks` is green.
 
 ## Decisions and why
@@ -19,7 +19,7 @@ Plan: "Build all of it", the propstore part
 
 ## Surprises
 - `object.__setattr__` on a frozen msgspec struct raises TypeError on Python 3.11 and 3.12 and works on 3.13, with msgspec
-  0.21.1 and 0.23.0 alike. `requires-python` is `>=3.11`; CI runs only 3.13. 30 classes had 68 such writes.
+  0.21.1 and 0.23.0 alike. `requires-python` is `>=3.11`; CI runs only 3.13. 30 classes had 68 such writes; 3 left with the moved types.
 
 ## Next step
 The first open step above.

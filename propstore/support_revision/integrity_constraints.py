@@ -50,8 +50,10 @@ class LiteralsConstraint(msgspec.Struct, frozen=True, tag_field="kind", tag="lit
     forbidden: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "required", tuple(str(item) for item in self.required))
-        object.__setattr__(
+        msgspec.structs.force_setattr(
+            self, "required", tuple(str(item) for item in self.required)
+        )
+        msgspec.structs.force_setattr(
             self, "forbidden", tuple(str(item) for item in self.forbidden)
         )
 

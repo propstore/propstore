@@ -27,10 +27,10 @@ class RevisionAtomDetail(
     selection_rule: str | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "incision_set", tuple(str(atom_id) for atom_id in self.incision_set)
         )
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self,
             "support_sets",
             tuple(to_assumption_ids(support_set) for support_set in self.support_sets),
@@ -48,7 +48,7 @@ class EntrenchmentReason(
     revised_in: bool | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(
+        msgspec.structs.force_setattr(
             self, "essential_support", to_assumption_ids(self.essential_support)
         )
 
